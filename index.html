@@ -6,10 +6,10 @@
     <title>Test Site - Home</title>
     <meta name="description" content="A simple test site for RebelBoost API testing">
     <!-- Critical CSS - Now loaded as separate file for testing RebelBoost optimization -->
-    <link rel="stylesheet" href="http://testsite.test/critical.css">
+    <link rel="stylesheet" href="http://shiny-fenglisu-229808.netlify.app/critical.css">
 
     <!-- Non-critical CSS - Now loaded as separate file for testing RebelBoost optimization -->
-    <link rel="stylesheet" href="http://testsite.test/non-critical.css">
+    <link rel="stylesheet" href="http://shiny-fenglisu-229808.netlify.app/non-critical.css">
 </head>
 <body>
     <header>
@@ -84,9 +84,9 @@
         <div class="test-section">
             <h4>Internal HTTP Links (should be upgraded to HTTPS)</h4>
             <ul>
-                <li><a href="http://testsite.test/post1.html">HTTP absolute internal link</a></li>
-                <li><a href="http://testsite.test/post2.html?test=1">HTTP internal link with query params</a></li>
-                <li><img src="http://testsite.test/critical.css" alt="HTTP internal image reference" style="display:none;"></li>
+                <li><a href="http://shiny-fenglisu-229808.netlify.app/post1.html">HTTP absolute internal link</a></li>
+                <li><a href="http://shiny-fenglisu-229808.netlify.app/post2.html?test=1">HTTP internal link with query params</a></li>
+                <li><img src="http://shiny-fenglisu-229808.netlify.app/critical.css" alt="HTTP internal image reference" style="display:none;"></li>
                 <li><a href="/post3.html">Relative internal link (no protocol)</a></li>
             </ul>
 
@@ -108,10 +108,10 @@
             </ul>
 
             <h4>Other Elements with HTTP References</h4>
-            <iframe src="http://testsite.test/embedded" style="display:none;" title="Test iframe"></iframe>
+            <iframe src="http://shiny-fenglisu-229808.netlify.app/embedded" style="display:none;" title="Test iframe"></iframe>
             <iframe src="http://example.com/widget" style="display:none;" title="External iframe"></iframe>
-            <link rel="alternate" href="http://testsite.test/feed.xml">
-            <object data="http://testsite.test/object.swf" style="display:none;"></object>
+            <link rel="alternate" href="http://shiny-fenglisu-229808.netlify.app/feed.xml">
+            <object data="http://shiny-fenglisu-229808.netlify.app/object.swf" style="display:none;"></object>
         </div>
 
         <h3>Redirect Chain Optimization Test Cases</h3>
@@ -203,7 +203,7 @@
 
             <h5>Example:</h5>
             <pre><code>Before: &lt;!-- Missing or broken canonical --&gt;
-After:  &lt;link rel="canonical" href="https://testsite.test/post2.html"&gt;</code></pre>
+After:  &lt;link rel="canonical" href="https://shiny-fenglisu-229808.netlify.app/post2.html"&gt;</code></pre>
         </div>
 
         <h3>Nofollow Attribute Optimization Test Cases</h3>
@@ -214,7 +214,7 @@ After:  &lt;link rel="canonical" href="https://testsite.test/post2.html"&gt;</co
             <h5>Internal Links with Nofollow (should have nofollow removed):</h5>
             <ul>
                 <li><a href="/post1.html" rel="nofollow">Internal link with nofollow</a></li>
-                <li><a href="https://testsite.test/post2.html" rel="nofollow">Absolute internal link with nofollow</a></li>
+                <li><a href="https://shiny-fenglisu-229808.netlify.app/post2.html" rel="nofollow">Absolute internal link with nofollow</a></li>
                 <li><a href="/post3.html" rel="nofollow noopener">Internal link with nofollow and noopener</a> (should keep noopener)</li>
                 <li><a href="/post4.html" rel="noopener nofollow noreferrer">Internal link with multiple rel values</a> (should keep noopener noreferrer)</li>
             </ul>
@@ -311,7 +311,7 @@ After:  &lt;a href="/post2.html" rel="noopener"&gt;Link&lt;/a&gt;</code></pre>
                 <li>View original Post 7 (no RebelBoost): <code>curl http://localhost:8080/post7.html | grep viewport</code>
                     <br><em>Result: No viewport tag found</em>
                 </li>
-                <li>View optimized Post 7 (through RebelBoost): <code>curl http://testsite.test:4001/post7.html | grep viewport</code>
+                <li>View optimized Post 7 (through RebelBoost): <code>curl http://shiny-fenglisu-229808.netlify.app:4001/post7.html | grep viewport</code>
                     <br><em>Result: Viewport tag present</em>
                 </li>
                 <li>Test on mobile device or Chrome DevTools mobile emulation</li>
@@ -380,7 +380,7 @@ max-image-preview:large → Large, prominent preview ✅ (recommended)</code></p
                 <li>View original Post 8: <code>curl http://localhost:8080/post8.html | grep robots</code>
                     <br><em>Result: No robots meta tag</em>
                 </li>
-                <li>View through RebelBoost: <code>curl http://testsite.test:4001/post8.html | grep robots</code>
+                <li>View through RebelBoost: <code>curl http://shiny-fenglisu-229808.netlify.app:4001/post8.html | grep robots</code>
                     <br><em>Result: <code>&lt;meta name="robots" content="max-image-preview:large"&gt;</code></em>
                 </li>
                 <li>Verify in Google Rich Results Test</li>
@@ -466,7 +466,7 @@ grep -n "application/ld+json" post9-original.html
 # Output: Shows JSON-LD scripts in body (lines ~26 and ~225)</code></pre>
                 </li>
                 <li><strong>View optimized Post 9</strong> (through RebelBoost):
-                    <pre><code>curl http://testsite.test:4001/post9.html > post9-optimized.html
+                    <pre><code>curl http://shiny-fenglisu-229808.netlify.app:4001/post9.html > post9-optimized.html
 grep -n "application/ld+json" post9-optimized.html
 # Expected: Shows JSON-LD scripts at top of head (early line numbers)</code></pre>
                 </li>
@@ -659,7 +659,7 @@ head -50 post9-optimized.html | grep -A 5 "application/ld+json"
 # Output: 6 (six H1 tags)</code></pre>
                 </li>
                 <li><strong>Count H1s in optimized:</strong>
-                    <pre><code>curl http://testsite.test:4001/post10.html | grep -o "&lt;h1" | wc -l
+                    <pre><code>curl http://shiny-fenglisu-229808.netlify.app:4001/post10.html | grep -o "&lt;h1" | wc -l
 # Expected: 1 (only first H1 kept)</code></pre>
                 </li>
                 <li><strong>Count H2s added:</strong>
@@ -668,17 +668,17 @@ curl http://localhost:8080/post10.html | grep -o "&lt;h2" | wc -l
 # Output: 8
 
 # Optimized H2 count
-curl http://testsite.test:4001/post10.html | grep -o "&lt;h2" | wc -l
+curl http://shiny-fenglisu-229808.netlify.app:4001/post10.html | grep -o "&lt;h2" | wc -l
 # Expected: 13 (8 original + 5 converted from H1)</code></pre>
                 </li>
                 <li><strong>Verify attribute preservation:</strong>
                     <pre><code># Check that H1 with class/id/style became H2 with same attributes
-curl http://testsite.test:4001/post10.html | grep 'class="section-title"'
+curl http://shiny-fenglisu-229808.netlify.app:4001/post10.html | grep 'class="section-title"'
 # Should show: &lt;h2 class="section-title" id="best-practices" style="color: #333;"&gt;</code></pre>
                 </li>
                 <li><strong>Verify nested content preserved:</strong>
                     <pre><code># Check H1 with nested spans
-curl http://testsite.test:4001/post10.html | grep -A 2 "SEO Impact Metrics"
+curl http://shiny-fenglisu-229808.netlify.app:4001/post10.html | grep -A 2 "SEO Impact Metrics"
 # Should show H2 with nested span elements intact</code></pre>
                 </li>
             </ol>

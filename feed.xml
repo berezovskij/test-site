@@ -2,50 +2,50 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>RebelBoost Test Site</title>
-    <link>http://testsite.test</link>
+    <link>http://shiny-fenglisu-229808.netlify.app</link>
     <description>Test RSS feed for RebelBoost optimization testing</description>
     <language>en-us</language>
     <lastBuildDate>Wed, 26 Nov 2025 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://testsite.test/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="http://shiny-fenglisu-229808.netlify.app/feed.xml" rel="self" type="application/rss+xml"/>
 
     <item>
       <title>Understanding Caching Strategies</title>
-      <link>http://testsite.test/post1.html</link>
+      <link>http://shiny-fenglisu-229808.netlify.app/post1.html</link>
       <description>Learn about different caching strategies and how they improve performance</description>
       <pubDate>Mon, 25 Nov 2025 10:00:00 +0000</pubDate>
-      <guid>http://testsite.test/post1.html</guid>
+      <guid>http://shiny-fenglisu-229808.netlify.app/post1.html</guid>
     </item>
 
     <item>
       <title>Performance Optimization Techniques</title>
-      <link>http://testsite.test/post2.html</link>
+      <link>http://shiny-fenglisu-229808.netlify.app/post2.html</link>
       <description>Explore various techniques to optimize web application performance</description>
       <pubDate>Sun, 24 Nov 2025 10:00:00 +0000</pubDate>
-      <guid>http://testsite.test/post2.html</guid>
+      <guid>http://shiny-fenglisu-229808.netlify.app/post2.html</guid>
     </item>
 
     <item>
       <title>Modern Web Architecture</title>
-      <link>http://testsite.test/post3.html</link>
+      <link>http://shiny-fenglisu-229808.netlify.app/post3.html</link>
       <description>Understanding modern web architecture patterns and best practices</description>
       <pubDate>Sat, 23 Nov 2025 10:00:00 +0000</pubDate>
-      <guid>http://testsite.test/post3.html</guid>
+      <guid>http://shiny-fenglisu-229808.netlify.app/post3.html</guid>
     </item>
 
     <item>
       <title>Testing Best Practices</title>
-      <link>http://testsite.test/post4.html</link>
+      <link>http://shiny-fenglisu-229808.netlify.app/post4.html</link>
       <description>Best practices for testing web applications</description>
       <pubDate>Fri, 22 Nov 2025 10:00:00 +0000</pubDate>
-      <guid>http://testsite.test/post4.html</guid>
+      <guid>http://shiny-fenglisu-229808.netlify.app/post4.html</guid>
     </item>
 
     <item>
       <title>Web Design Principles</title>
-      <link>http://testsite.test/post5.html</link>
+      <link>http://shiny-fenglisu-229808.netlify.app/post5.html</link>
       <description>Core principles of effective web design</description>
       <pubDate>Thu, 21 Nov 2025 10:00:00 +0000</pubDate>
-      <guid>http://testsite.test/post5.html</guid>
+      <guid>http://shiny-fenglisu-229808.netlify.app/post5.html</guid>
     </item>
   </channel>
 </rss>

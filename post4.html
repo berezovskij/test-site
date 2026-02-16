@@ -14,14 +14,14 @@
     <meta property="article:author" content="Test Author">
     <meta property="article:section" content="Performance">
     <!-- Test case: Multiple canonical tags (should be consolidated by RebelBoost) -->
-    <link rel="canonical" href="https://testsite.test/post4.html">
-    <link rel="canonical" href="https://testsite.test/performance-metrics">
-    <link rel="canonical" href="http://testsite.test/post4.html">
-    <link rel="canonical" href="https://www.testsite.test/post4.html">
+    <link rel="canonical" href="https://shiny-fenglisu-229808.netlify.app/post4.html">
+    <link rel="canonical" href="https://shiny-fenglisu-229808.netlify.app/performance-metrics">
+    <link rel="canonical" href="http://shiny-fenglisu-229808.netlify.app/post4.html">
+    <link rel="canonical" href="https://www.shiny-fenglisu-229808.netlify.app/post4.html">
     <!-- Critical CSS - Inlined for immediate rendering -->
-    <link rel="stylesheet" href="http://testsite.test/critical.css">
+    <link rel="stylesheet" href="http://shiny-fenglisu-229808.netlify.app/critical.css">
     <!-- Non-critical CSS -->
-    <link rel="stylesheet" href="http://testsite.test/non-critical.css">
+    <link rel="stylesheet" href="http://shiny-fenglisu-229808.netlify.app/non-critical.css">
 </head>
 <body>
     <header>
@@ -69,13 +69,13 @@
                     <h3>Test Case: Multiple Canonical Tags</h3>
                     <p>This page currently has these canonical tags in the &lt;head&gt;:</p>
                     <ol>
-                        <li><code>&lt;link rel="canonical" href="https://testsite.test/post4.html"&gt;</code></li>
-                        <li><code>&lt;link rel="canonical" href="https://testsite.test/performance-metrics"&gt;</code></li>
-                        <li><code>&lt;link rel="canonical" href="http://testsite.test/post4.html"&gt;</code></li>
-                        <li><code>&lt;link rel="canonical" href="https://www.testsite.test/post4.html"&gt;</code></li>
+                        <li><code>&lt;link rel="canonical" href="https://shiny-fenglisu-229808.netlify.app/post4.html"&gt;</code></li>
+                        <li><code>&lt;link rel="canonical" href="https://shiny-fenglisu-229808.netlify.app/performance-metrics"&gt;</code></li>
+                        <li><code>&lt;link rel="canonical" href="http://shiny-fenglisu-229808.netlify.app/post4.html"&gt;</code></li>
+                        <li><code>&lt;link rel="canonical" href="https://www.shiny-fenglisu-229808.netlify.app/post4.html"&gt;</code></li>
                     </ol>
                     <p><strong>Expected Result:</strong> RebelBoost should remove all duplicate canonical tags and add a single canonical pointing to the current page URL without query parameters.</p>
-                    <pre><code>Expected: &lt;link rel="canonical" href="https://testsite.test/post4.html"&gt;</code></pre>
+                    <pre><code>Expected: &lt;link rel="canonical" href="https://shiny-fenglisu-229808.netlify.app/post4.html"&gt;</code></pre>
                 </div>
 
                 <h2>Why Multiple Canonicals Are Problematic</h2>

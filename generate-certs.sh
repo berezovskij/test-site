@@ -4,7 +4,7 @@
 # Creates a local CA that can be shared with all containers on the network
 
 CERT_DIR="/etc/nginx/ssl"
-DOMAINS="testsite.test mock.test rebelboost.test testsiteorigin.test"
+DOMAINS="shiny-fenglisu-229808.netlify.app mock.test rebelboost.test testsiteorigin.test"
 
 # Create certificate directory
 mkdir -p ${CERT_DIR}

@@ -14,12 +14,12 @@
     <meta property="article:author" content="Test Author">
     <meta property="article:section" content="Performance">
     <!-- Test case: Canonical URL that redirects (should be updated to final destination) -->
-    <!-- Internal redirect: /redirect-to-post5 returns 301 to https://testsite.test/post5.html -->
-    <link rel="canonical" href="http://testsite.test/redirect-to-post5">
+    <!-- Internal redirect: /redirect-to-post5 returns 301 to https://shiny-fenglisu-229808.netlify.app/post5.html -->
+    <link rel="canonical" href="http://shiny-fenglisu-229808.netlify.app/redirect-to-post5">
     <!-- Critical CSS - Inlined for immediate rendering -->
-    <link rel="stylesheet" href="http://testsite.test/critical.css">
+    <link rel="stylesheet" href="http://shiny-fenglisu-229808.netlify.app/critical.css">
     <!-- Non-critical CSS -->
-    <link rel="stylesheet" href="http://testsite.test/non-critical.css">
+    <link rel="stylesheet" href="http://shiny-fenglisu-229808.netlify.app/non-critical.css">
 </head>
 <body>
     <header>
@@ -66,10 +66,10 @@
                 <div class="test-section">
                     <h3>Test Case: Redirecting Canonical URL</h3>
                     <p>This page currently has a canonical that redirects:</p>
-                    <pre><code>&lt;link rel="canonical" href="http://httpbin.org/redirect-to?url=http://testsite.test:8080/post5.html"&gt;</code></pre>
+                    <pre><code>&lt;link rel="canonical" href="http://httpbin.org/redirect-to?url=http://shiny-fenglisu-229808.netlify.app:8080/post5.html"&gt;</code></pre>
                     <p><strong>Current Behavior:</strong> The canonical URL (httpbin.org redirect) returns a 302 redirect to the final destination.</p>
                     <p><strong>Expected Result:</strong> RebelBoost should follow the redirect and update canonical to the final destination:</p>
-                    <pre><code>Expected: &lt;link rel="canonical" href="http://testsite.test:8080/post5.html"&gt;</code></pre>
+                    <pre><code>Expected: &lt;link rel="canonical" href="http://shiny-fenglisu-229808.netlify.app:8080/post5.html"&gt;</code></pre>
                     <p><strong>Note:</strong> For real-world testing, replace the httpbin.org URL with an actual redirecting URL from your site.</p>
                 </div>
 

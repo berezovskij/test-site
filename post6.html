@@ -15,11 +15,11 @@
     <meta property="article:section" content="Performance">
     <!-- Test case: Canonical URL that returns 404 Not Found (should be replaced with current page) -->
     <!-- This simulates a broken canonical pointing to deleted content -->
-    <link rel="canonical" href="https://testsite.test/this-page-does-not-exist-404.html">
+    <link rel="canonical" href="https://shiny-fenglisu-229808.netlify.app/this-page-does-not-exist-404.html">
     <!-- Critical CSS - Inlined for immediate rendering -->
-    <link rel="stylesheet" href="http://testsite.test/critical.css">
+    <link rel="stylesheet" href="http://shiny-fenglisu-229808.netlify.app/critical.css">
     <!-- Non-critical CSS -->
-    <link rel="stylesheet" href="http://testsite.test/non-critical.css">
+    <link rel="stylesheet" href="http://shiny-fenglisu-229808.netlify.app/non-critical.css">
 </head>
 <body>
     <header>
@@ -66,10 +66,10 @@
                 <div class="test-section">
                     <h3>Test Case: 404 Canonical URL</h3>
                     <p>This page currently has a canonical pointing to a non-existent page:</p>
-                    <pre><code>&lt;link rel="canonical" href="https://testsite.test/this-page-does-not-exist-404.html"&gt;</code></pre>
+                    <pre><code>&lt;link rel="canonical" href="https://shiny-fenglisu-229808.netlify.app/this-page-does-not-exist-404.html"&gt;</code></pre>
                     <p><strong>Current Behavior:</strong> The canonical URL returns 404 Not Found (page doesn't exist).</p>
                     <p><strong>Expected Result:</strong> RebelBoost should detect the 404 response and replace the canonical with the current page URL:</p>
-                    <pre><code>Expected: &lt;link rel="canonical" href="https://testsite.test/post6.html"&gt;</code></pre>
+                    <pre><code>Expected: &lt;link rel="canonical" href="https://shiny-fenglisu-229808.netlify.app/post6.html"&gt;</code></pre>
                 </div>
 
                 <h2>Why 404 Canonicals Are Problematic</h2>

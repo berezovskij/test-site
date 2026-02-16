@@ -1,45 +1,45 @@
 {
   "@context": "https://www.w3.org/ns/activitystreams",
   "type": "OrderedCollection",
-  "id": "http://testsite.test/feed-activitystreams.json",
+  "id": "http://shiny-fenglisu-229808.netlify.app/feed-activitystreams.json",
   "totalItems": 5,
   "orderedItems": [
     {
       "type": "Article",
-      "id": "http://testsite.test/post1.html",
-      "url": "http://testsite.test/post1.html",
+      "id": "http://shiny-fenglisu-229808.netlify.app/post1.html",
+      "url": "http://shiny-fenglisu-229808.netlify.app/post1.html",
       "name": "Understanding Caching Strategies",
       "content": "Learn about different caching strategies and how they improve performance",
       "published": "2025-11-25T10:00:00Z"
     },
     {
       "type": "Article",
-      "id": "http://testsite.test/post2.html",
-      "url": "http://testsite.test/post2.html",
+      "id": "http://shiny-fenglisu-229808.netlify.app/post2.html",
+      "url": "http://shiny-fenglisu-229808.netlify.app/post2.html",
       "name": "Performance Optimization Techniques",
       "content": "Explore various techniques to optimize web application performance",
       "published": "2025-11-24T10:00:00Z"
     },
     {
       "type": "Article",
-      "id": "http://testsite.test/post3.html",
-      "url": "http://testsite.test/post3.html",
+      "id": "http://shiny-fenglisu-229808.netlify.app/post3.html",
+      "url": "http://shiny-fenglisu-229808.netlify.app/post3.html",
       "name": "Modern Web Architecture",
       "content": "Understanding modern web architecture patterns and best practices",
       "published": "2025-11-23T10:00:00Z"
     },
     {
       "type": "Article",
-      "id": "http://testsite.test/post4.html",
-      "url": "http://testsite.test/post4.html",
+      "id": "http://shiny-fenglisu-229808.netlify.app/post4.html",
+      "url": "http://shiny-fenglisu-229808.netlify.app/post4.html",
       "name": "Testing Best Practices",
       "content": "Best practices for testing web applications",
       "published": "2025-11-22T10:00:00Z"
     },
     {
       "type": "Article",
-      "id": "http://testsite.test/post5.html",
-      "url": "http://testsite.test/post5.html",
+      "id": "http://shiny-fenglisu-229808.netlify.app/post5.html",
+      "url": "http://shiny-fenglisu-229808.netlify.app/post5.html",
       "name": "Web Design Principles",
       "content": "Core principles of effective web design",
       "published": "2025-11-21T10:00:00Z"

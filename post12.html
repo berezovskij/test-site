@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feed Types and Syndication - Test Site</title>
+    <meta name="description" content="Comprehensive guide to different feed types and syndication formats">
+    <meta name="keywords" content="feeds, rss, atom, json feed, syndication">
+    <meta name="author" content="Test Author">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Feed Types and Syndication">
+    <meta property="og:description" content="Comprehensive guide to different feed types and syndication formats">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://testsite.test/post12.html">
+    <meta property="article:published_time" content="2025-11-27T10:00:00Z">
+    <meta property="article:author" content="Test Author">
+    <meta property="article:section" content="Syndication">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://testsite.test/post12.html">
+
+    <!-- Feed Discovery Links -->
+    <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="https://testsite.test/feed.xml">
+    <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://testsite.test/feed-atom.xml">
+    <link rel="alternate" type="application/feed+json" title="JSON Feed" href="https://testsite.test/feed.json">
+    <link rel="alternate" type="application/activity+json" title="ActivityStreams Feed" href="https://testsite.test/feed-activitystreams.json">
+    <link rel="alternate" type="application/ld+json" title="ActivityPub Feed" href="https://testsite.test/feed-activitypub.jsonld">
+    <link rel="sitemap" type="application/xml" href="https://testsite.test/sitemap.xml">
+
+    <!-- Critical CSS -->
+    <style id="critical-css">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+
+        header {
+            background: #333;
+            color: white;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav li {
+            display: inline;
+            margin-right: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 3px solid #333;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: #444;
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .article-meta {
+            background: #f5f5f5;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid #333;
+            border-radius: 4px;
+        }
+
+        .feed-list {
+            list-style: none;
+            padding: 0;
+            margin: 2rem 0;
+        }
+
+        .feed-item {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .feed-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .feed-item h4 {
+            color: #0066cc;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feed-item .feed-type {
+            display: inline-block;
+            background: #0066cc;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .feed-item p {
+            color: #666;
+            margin: 0.5rem 0;
+        }
+
+        .feed-item a {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .feed-item a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 3rem;
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid #ddd;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <h1>Test Site</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="https://testsite.test/">Home</a></li>
+                <li><a href="https://testsite.test/post1.html">Post 1</a></li>
+                <li><a href="https://testsite.test/post2.html">Post 2</a></li>
+                <li><a href="https://testsite.test/post3.html">Post 3</a></li>
+                <li><a href="https://testsite.test/post12.html">Post 12</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <article>
+            <header>
+                <h2>Feed Types and Syndication</h2>
+                <div class="article-meta">
+                    <p><strong>Published:</strong> November 27, 2025</p>
+                    <p><strong>Author:</strong> Test Author</p>
+                    <p><strong>Category:</strong> Syndication</p>
+                    <p><strong>Reading Time:</strong> 5 minutes</p>
+                </div>
+            </header>
+
+            <div class="article-content">
+                <p>Content syndication is essential for distributing your content across different platforms and readers. This site offers multiple feed formats to accommodate various feed readers and aggregators.</p>
+
+                <h3>Available Feed Formats</h3>
+
+                <ul class="feed-list">
+                    <li class="feed-item">
+                        <span class="feed-type">RSS 2.0</span>
+                        <h4>RSS Feed</h4>
+                        <p>The most widely supported feed format. Compatible with most feed readers and aggregators.</p>
+                        <p><strong>Content-Type:</strong> application/rss+xml</p>
+                        <p><a href="/feed.xml">Subscribe to RSS Feed</a></p>
+                    </li>
+
+                    <li class="feed-item">
+                        <span class="feed-type">Atom</span>
+                        <h4>Atom Feed</h4>
+                        <p>A modern alternative to RSS with better internationalization and extensibility.</p>
+                        <p><strong>Content-Type:</strong> application/atom+xml</p>
+                        <p><a href="/feed-atom.xml">Subscribe to Atom Feed</a></p>
+                    </li>
+
+                    <li class="feed-item">
+                        <span class="feed-type">JSON Feed</span>
+                        <h4>JSON Feed</h4>
+                        <p>A JSON-based feed format that's easier to parse and work with in modern applications.</p>
+                        <p><strong>Content-Type:</strong> application/feed+json</p>
+                        <p><a href="/feed.json">Subscribe to JSON Feed</a></p>
+                    </li>
+
+                    <li class="feed-item">
+                        <span class="feed-type">OData</span>
+                        <h4>OData JSON Feed</h4>
+                        <p>OData (Open Data Protocol) format for structured data querying and manipulation.</p>
+                        <p><strong>Content-Type:</strong> application/json</p>
+                        <p><a href="/odata.json">View OData Feed</a></p>
+                    </li>
+
+                    <li class="feed-item">
+                        <span class="feed-type">Sitemap</span>
+                        <h4>XML Sitemap</h4>
+                        <p>A structured list of URLs for search engines to discover and index content.</p>
+                        <p><strong>Content-Type:</strong> application/xml</p>
+                        <p><a href="/sitemap.xml">View Sitemap</a></p>
+                    </li>
+
+                    <li class="feed-item">
+                        <span class="feed-type">Legacy RSS</span>
+                        <h4>Legacy RSS Feed</h4>
+                        <p>RSS feed with text/xml content type for compatibility with older feed readers.</p>
+                        <p><strong>Content-Type:</strong> text/xml</p>
+                        <p><a href="/feed-legacy.xml">Subscribe to Legacy RSS</a></p>
+                    </li>
+
+                    <li class="feed-item">
+                        <span class="feed-type">ActivityStreams</span>
+                        <h4>ActivityStreams Feed</h4>
+                        <p>JSON-based format for social activities and streams, used in federated social networks.</p>
+                        <p><strong>Content-Type:</strong> application/activity+json</p>
+                        <p><a href="/feed-activitystreams.json">View ActivityStreams Feed</a></p>
+                    </li>
+
+                    <li class="feed-item">
+                        <span class="feed-type">ActivityPub</span>
+                        <h4>ActivityPub JSON-LD Feed</h4>
+                        <p>JSON-LD format for the ActivityPub protocol, enabling federated social networking.</p>
+                        <p><strong>Content-Type:</strong> application/ld+json</p>
+                        <p><a href="/feed-activitypub.jsonld">View ActivityPub Feed</a></p>
+                    </li>
+                </ul>
+
+                <h3>Feed Discovery</h3>
+                <p>This page includes proper feed discovery links in the HTML head, allowing feed readers to automatically detect available feeds. Check the page source to see the &lt;link rel="alternate"&gt; tags.</p>
+
+                <h3>Testing Feed Formats</h3>
+                <p>Each feed format is configured with appropriate Content-Type headers and cache control settings. These feeds are useful for testing how RebelBoost handles different syndication formats and content types.</p>
+            </div>
+        </article>
+
+        <a href="https://testsite.test/" class="back-link">← Back to Home</a>
+    </main>
+
+    <footer>
+        <p>© 2025 Test Site. Built for RebelBoost API Testing.</p>
+    </footer>
+</body>
+</html>

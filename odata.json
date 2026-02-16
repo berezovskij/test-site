@@ -1,0 +1,40 @@
+{
+  "@odata.context": "http://testsite.test/$metadata#Posts",
+  "value": [
+    {
+      "id": "1",
+      "title": "Understanding Caching Strategies",
+      "url": "http://testsite.test/post1.html",
+      "description": "Learn about different caching strategies and how they improve performance",
+      "publishedDate": "2025-11-25T10:00:00Z"
+    },
+    {
+      "id": "2",
+      "title": "Performance Optimization Techniques",
+      "url": "http://testsite.test/post2.html",
+      "description": "Explore various techniques to optimize web application performance",
+      "publishedDate": "2025-11-24T10:00:00Z"
+    },
+    {
+      "id": "3",
+      "title": "Modern Web Architecture",
+      "url": "http://testsite.test/post3.html",
+      "description": "Understanding modern web architecture patterns and best practices",
+      "publishedDate": "2025-11-23T10:00:00Z"
+    },
+    {
+      "id": "4",
+      "title": "Testing Best Practices",
+      "url": "http://testsite.test/post4.html",
+      "description": "Best practices for testing web applications",
+      "publishedDate": "2025-11-22T10:00:00Z"
+    },
+    {
+      "id": "5",
+      "title": "Web Design Principles",
+      "url": "http://testsite.test/post5.html",
+      "description": "Core principles of effective web design",
+      "publishedDate": "2025-11-21T10:00:00Z"
+    }
+  ]
+}

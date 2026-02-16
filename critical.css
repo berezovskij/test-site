@@ -1,0 +1,185 @@
+/* Critical CSS - Above the fold content */
+/* This CSS is for immediate rendering of visible content */
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #fff;
+}
+
+/* Header and navigation - always visible */
+header {
+    background: #333;
+    color: white;
+    padding: 1rem;
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.time-display {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+}
+
+.time-label {
+    font-size: 0.9rem;
+    margin-right: 0.5rem;
+    opacity: 0.8;
+}
+
+#current-time {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav li {
+    display: inline;
+    margin-right: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Main content container */
+main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Page titles and primary headings */
+h1, h2 {
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    border-bottom: 3px solid #333;
+    padding-bottom: 0.5rem;
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin-top: 2rem;
+}
+
+/* First paragraph styling */
+main > p:first-of-type,
+.article-content > p:first-of-type {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+/* Article meta information - appears at top of articles */
+.article-meta {
+    background: #f5f5f5;
+    padding: 1rem;
+    margin-bottom: 2rem;
+    border-left: 4px solid #333;
+    border-radius: 4px;
+}
+
+.article-meta p {
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+}
+
+.article-meta strong {
+    color: #333;
+}
+
+/* Loading spinner for non-critical CSS */
+.loading-styles {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #333;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 10px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Basic responsive design for mobile */
+@media (max-width: 768px) {
+    main {
+        padding: 0 15px;
+    }
+
+    header {
+        padding: 0.8rem;
+    }
+
+    .header-top {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .time-display {
+        padding: 0.3rem 0.8rem;
+    }
+
+    .time-label {
+        font-size: 0.8rem;
+    }
+
+    #current-time {
+        font-size: 1rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    nav li {
+        display: block;
+        margin: 0.5rem 0;
+    }
+}

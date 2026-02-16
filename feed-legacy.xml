@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>RebelBoost Test Site - Legacy RSS</title>
+    <link>http://testsite.test</link>
+    <description>Test legacy RSS feed for RebelBoost optimization testing</description>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 26 Nov 2025 00:00:00 +0000</lastBuildDate>
+
+    <item>
+      <title>Understanding Caching Strategies</title>
+      <link>http://testsite.test/post1.html</link>
+      <description>Learn about different caching strategies and how they improve performance</description>
+      <pubDate>Mon, 25 Nov 2025 10:00:00 +0000</pubDate>
+    </item>
+
+    <item>
+      <title>Performance Optimization Techniques</title>
+      <link>http://testsite.test/post2.html</link>
+      <description>Explore various techniques to optimize web application performance</description>
+      <pubDate>Sun, 24 Nov 2025 10:00:00 +0000</pubDate>
+    </item>
+
+    <item>
+      <title>Modern Web Architecture</title>
+      <link>http://testsite.test/post3.html</link>
+      <description>Understanding modern web architecture patterns and best practices</description>
+      <pubDate>Sat, 23 Nov 2025 10:00:00 +0000</pubDate>
+    </item>
+
+    <item>
+      <title>Testing Best Practices</title>
+      <link>http://testsite.test/post4.html</link>
+      <description>Best practices for testing web applications</description>
+      <pubDate>Fri, 22 Nov 2025 10:00:00 +0000</pubDate>
+    </item>
+
+    <item>
+      <title>Web Design Principles</title>
+      <link>http://testsite.test/post5.html</link>
+      <description>Core principles of effective web design</description>
+      <pubDate>Thu, 21 Nov 2025 10:00:00 +0000</pubDate>
+    </item>
+  </channel>
+</rss>

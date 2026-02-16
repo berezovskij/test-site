@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CDN Best Practices - Test Site</title>
+    <meta name="description" content="Discover the best practices for implementing and managing Content Delivery Networks">
+    <meta name="keywords" content="CDN, content delivery network, performance, global distribution">
+    <meta name="author" content="Test Author">
+    <meta property="og:title" content="CDN Best Practices">
+    <meta property="og:description" content="Discover the best practices for implementing and managing Content Delivery Networks">
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="2025-01-10T14:30:00Z">
+    <meta property="article:author" content="Test Author">
+    <meta property="article:section" content="Performance">
+    <!-- Critical CSS - Inlined for immediate rendering -->
+    <style id="critical-css">
+        /* Critical CSS - Above the fold content */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+
+        header {
+            background: #333;
+            color: white;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        .time-display {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .time-label {
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+            opacity: 0.8;
+        }
+
+        #current-time {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav li {
+            display: inline;
+            margin-right: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            border-bottom: 3px solid #333;
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-top: 2rem;
+        }
+
+        .article-content > p:first-of-type {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .article-meta {
+            background: #f5f5f5;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid #333;
+            border-radius: 4px;
+        }
+
+        .article-meta p {
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .article-meta strong {
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 0 15px;
+            }
+
+            header {
+                padding: 0.8rem;
+            }
+
+            .header-top {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            .time-display {
+                padding: 0.3rem 0.8rem;
+            }
+
+            .time-label {
+                font-size: 0.8rem;
+            }
+
+            #current-time {
+                font-size: 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            nav li {
+                display: block;
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+
+    <!-- Preload non-critical CSS -->
+    <link rel="preload" href="http://testsite.test/non-critical.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="http://testsite.test/non-critical.css"></noscript>
+
+    <!-- Async load non-critical CSS with fallback -->
+    <script>
+        function loadCSS(href) {
+            var link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = href;
+            link.onload = function() {
+                document.body.classList.add('non-critical-loaded');
+            };
+            document.head.appendChild(link);
+        }
+
+        // Load non-critical CSS after page load
+        if (window.addEventListener) {
+            window.addEventListener('load', function() {
+                loadCSS('/non-critical.css');
+            });
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <h1>Test Site</h1>
+            <div class="time-display">
+                <span class="time-label">Current Time:</span>
+                <span id="current-time">--:--:--</span>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/post1.html">Post 1</a></li>
+                <li><a href="/post2.html">Post 2</a></li>
+                <li><a href="/post3.html">Post 3</a></li>
+                <li><a href="/post4.html">Post 4</a></li>
+                <li><a href="/post5.html">Post 5</a></li>
+                <li><a href="/post6.html">Post 6</a></li>
+                <li><a href="/post7.html">Post 7</a></li>
+                <li><a href="/post8.html">Post 8</a></li>
+                <li><a href="/post9.html">Post 9</a></li>
+                <li><a href="/post10.html">Post 10</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <article>
+            <header>
+                <h1>CDN Best Practices</h1>
+                <div class="article-meta">
+                    <p><strong>Published:</strong> January 10, 2025</p>
+                    <p><strong>Author:</strong> Test Author</p>
+                    <p><strong>Category:</strong> Performance</p>
+                    <p><strong>Reading Time:</strong> 7 minutes</p>
+                </div>
+            </header>
+
+            <div class="article-content">
+                <p>Content Delivery Networks (CDNs) are essential infrastructure components for modern web applications. They distribute content across geographically dispersed servers to reduce latency and improve performance for users worldwide.</p>
+
+                <div class="highlight-box">
+                    <strong>Key Benefit:</strong> CDNs can reduce page load times by up to 50% and significantly decrease server load on your origin servers.
+                </div>
+
+                <h2>Understanding CDN Architecture</h2>
+                <p>A CDN consists of multiple edge servers located in various geographical regions. When a user requests content, the CDN routes the request to the nearest edge server, which either serves cached content or fetches it from the origin server if not already cached.</p>
+
+                <h2>CDN Selection Criteria</h2>
+                <p>When choosing a CDN provider, consider these factors:</p>
+                <ul>
+                    <li><strong>Geographic Coverage:</strong> Ensure edge servers are located near your target audience</li>
+                    <li><strong>Performance Metrics:</strong> Evaluate cache hit rates, average response times, and uptime guarantees</li>
+                    <li><strong>Feature Set:</strong> Look for SSL/TLS support, DDoS protection, and real-time analytics</li>
+                    <li><strong>Integration:</strong> Check compatibility with your existing infrastructure and tools</li>
+                    <li><strong>Pricing Model:</strong> Understand bandwidth costs, request fees, and any additional charges</li>
+                </ul>
+
+                <h2>Configuration Best Practices</h2>
+                <p>To maximize CDN effectiveness:</p>
+
+                <h3>1. Optimize Cache Settings</h3>
+                <ul>
+                    <li>Set long cache lifetimes for static assets (images, CSS, JavaScript)</li>
+                    <li>Use shorter lifetimes for dynamic content</li>
+                    <li>Implement cache hierarchies for different content types</li>
+                </ul>
+
+                <h3>2. Implement Proper Headers</h3>
+                <ul>
+                    <li>Use <code>Cache-Control</code> headers to define caching behavior</li>
+                    <li>Set appropriate <code>Surrogate-Control</code> headers for CDN-specific caching</li>
+                    <li>Implement ETags for efficient cache validation</li>
+                </ul>
+
+                <h3>3. Origin Shield Configuration</h3>
+                <p>Configure origin shielding to reduce load on your origin servers by adding an additional caching layer between edge servers and your origin.</p>
+
+                <h2>Performance Optimization</h2>
+                <p>Maximize CDN performance through these strategies:</p>
+                <ol>
+                    <li><strong>Asset Optimization:</strong> Minify CSS/JavaScript and optimize images before CDN distribution</li>
+                    <li><strong>HTTP/2 Support:</strong> Ensure your CDN supports HTTP/2 for multiplexed connections</li>
+                    <li><strong>Compression:</strong> Enable gzip/brotli compression for text-based assets</li>
+                    <li><strong>Prefetching:</strong> Implement intelligent prefetching for critical resources</li>
+                </ol>
+
+                <h2>Security Considerations</h2>
+                <p>CDNs can enhance security when properly configured:</p>
+                <ul>
+                    <li>Enable DDoS protection and rate limiting</li>
+                    <li>Configure Web Application Firewall (WAF) rules</li>
+                    <li>Implement SSL/TLS termination at the edge</li>
+                    <li>Use secure token authentication for sensitive content</li>
+                </ul>
+
+                <h2>Monitoring and Analytics</h2>
+                <p>Effective CDN management requires continuous monitoring:</p>
+                <ul>
+                    <li>Track cache hit/miss ratios</li>
+                    <li>Monitor bandwidth usage and costs</li>
+                    <li>Analyze geographic performance patterns</li>
+                    <li>Set up alerts for performance degradation</li>
+                    <li>Review security incident reports regularly</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <strong>Pro Tip:</strong> Regularly purge outdated content from your CDN cache to ensure users receive the latest versions of your assets.
+                </div>
+
+                <h2>Conclusion</h2>
+                <p>Implementing a CDN with proper best practices can dramatically improve your website's performance, security, and scalability. Regular monitoring and optimization ensure you get the maximum benefit from your CDN investment.</p>
+            </div>
+        </article>
+
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Test Site. Built for RebelBoost API Testing.</p>
+    </footer>
+
+    <!-- Time Display Script -->
+    <script src="/time-display.js"></script>
+</body>
+</html>

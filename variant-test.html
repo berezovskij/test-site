@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Variant Test Page</title>
+</head>
+<body>
+    <h1>Cache Variant Test</h1>
+    <div id="variant-info">
+        <p>Variant: <span id="variant-value">loading...</span></p>
+        <p>Timestamp: <span id="timestamp"></span></p>
+    </div>
+
+    <script>
+        // Get variant from query parameter
+        const params = new URLSearchParams(window.location.search);
+        const variant = params.get('test_variant') || 'default';
+
+        // Display variant
+        document.getElementById('variant-value').textContent = variant;
+
+        // Display timestamp to verify if content is fresh
+        const timestamp = new Date().toISOString();
+        document.getElementById('timestamp').textContent = timestamp;
+    </script>
+</body>
+</html>

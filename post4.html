@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Metrics Guide - Test Site</title>
+    <meta name="description" content="Learn how to measure and improve web performance with key metrics">
+    <meta name="keywords" content="performance, metrics, web vitals, speed optimization">
+    <meta name="author" content="Test Author">
+    <meta property="og:title" content="Performance Metrics Guide">
+    <meta property="og:description" content="Learn how to measure and improve web performance with key metrics">
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="2025-01-12T11:00:00Z">
+    <meta property="article:author" content="Test Author">
+    <meta property="article:section" content="Performance">
+    <!-- Test case: Multiple canonical tags (should be consolidated by RebelBoost) -->
+    <link rel="canonical" href="https://testsite.test/post4.html">
+    <link rel="canonical" href="https://testsite.test/performance-metrics">
+    <link rel="canonical" href="http://testsite.test/post4.html">
+    <link rel="canonical" href="https://www.testsite.test/post4.html">
+    <!-- Critical CSS - Inlined for immediate rendering -->
+    <link rel="stylesheet" href="http://testsite.test/critical.css">
+    <!-- Non-critical CSS -->
+    <link rel="stylesheet" href="http://testsite.test/non-critical.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <h1>Test Site</h1>
+            <div class="time-display">
+                <span class="time-label">Current Time:</span>
+                <span id="current-time">--:--:--</span>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/post1.html">Post 1</a></li>
+                <li><a href="/post2.html">Post 2</a></li>
+                <li><a href="/post3.html">Post 3</a></li>
+                <li><a href="/post4.html">Post 4</a></li>
+                <li><a href="/post5.html">Post 5</a></li>
+                <li><a href="/post6.html">Post 6</a></li>
+                <li><a href="/post7.html">Post 7</a></li>
+                <li><a href="/post8.html">Post 8</a></li>
+                <li><a href="/post9.html">Post 9</a></li>
+                <li><a href="/post10.html">Post 10</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <article>
+            <header>
+                <h1>Performance Metrics Guide</h1>
+                <div class="article-meta">
+                    <p><strong>Published:</strong> January 12, 2025</p>
+                    <p><strong>Author:</strong> Test Author</p>
+                    <p><strong>Category:</strong> Performance</p>
+                    <p><strong>Reading Time:</strong> 6 minutes</p>
+                    <p><strong>Canonical Test:</strong> Multiple Canonical Tags</p>
+                </div>
+            </header>
+
+            <div class="article-content">
+                <p>This page demonstrates the <strong>multiple canonical tags</strong> scenario. Check the HTML source - this page has 4 different canonical tags pointing to different URLs. RebelBoost should detect this issue and consolidate them into a single canonical tag.</p>
+
+                <div class="test-section">
+                    <h3>Test Case: Multiple Canonical Tags</h3>
+                    <p>This page currently has these canonical tags in the &lt;head&gt;:</p>
+                    <ol>
+                        <li><code>&lt;link rel="canonical" href="https://testsite.test/post4.html"&gt;</code></li>
+                        <li><code>&lt;link rel="canonical" href="https://testsite.test/performance-metrics"&gt;</code></li>
+                        <li><code>&lt;link rel="canonical" href="http://testsite.test/post4.html"&gt;</code></li>
+                        <li><code>&lt;link rel="canonical" href="https://www.testsite.test/post4.html"&gt;</code></li>
+                    </ol>
+                    <p><strong>Expected Result:</strong> RebelBoost should remove all duplicate canonical tags and add a single canonical pointing to the current page URL without query parameters.</p>
+                    <pre><code>Expected: &lt;link rel="canonical" href="https://testsite.test/post4.html"&gt;</code></pre>
+                </div>
+
+                <h2>Why Multiple Canonicals Are Problematic</h2>
+                <p>Having multiple canonical tags sends conflicting signals to search engines:</p>
+                <ul>
+                    <li><strong>Confusion:</strong> Search engines don't know which URL is the authoritative version</li>
+                    <li><strong>Indexing Issues:</strong> May result in unpredictable indexing behavior</li>
+                    <li><strong>Link Equity Split:</strong> Ranking signals may be split across multiple URLs</li>
+                    <li><strong>Crawl Inefficiency:</strong> Search engines waste resources crawling duplicate URLs</li>
+                </ul>
+
+                <h2>Common Causes</h2>
+                <p>Multiple canonical tags often result from:</p>
+                <ul>
+                    <li>CMS plugins or themes adding canonical tags automatically</li>
+                    <li>Manual canonical tags added without removing automatic ones</li>
+                    <li>Conflicting SEO plugins</li>
+                    <li>Copy-paste errors in template files</li>
+                    <li>Incomplete migrations from old URL structures</li>
+                </ul>
+
+                <h2>How RebelBoost Fixes This</h2>
+                <ol>
+                    <li>Scans the HTML &lt;head&gt; section</li>
+                    <li>Finds all &lt;link rel="canonical"&gt; tags</li>
+                    <li>Removes all existing canonical tags</li>
+                    <li>Adds a single canonical tag pointing to current page</li>
+                    <li>Strips query parameters for consistency</li>
+                </ol>
+
+                <h2>Performance Metrics Content</h2>
+                <p>Understanding web performance metrics is crucial for optimizing user experience. Key metrics include:</p>
+
+                <h3>Core Web Vitals</h3>
+                <ul>
+                    <li><strong>LCP (Largest Contentful Paint):</strong> Measures loading performance</li>
+                    <li><strong>FID (First Input Delay):</strong> Measures interactivity</li>
+                    <li><strong>CLS (Cumulative Layout Shift):</strong> Measures visual stability</li>
+                </ul>
+
+                <h3>Other Important Metrics</h3>
+                <ul>
+                    <li><strong>TTFB (Time to First Byte):</strong> Server response time</li>
+                    <li><strong>FCP (First Contentful Paint):</strong> When first content appears</li>
+                    <li><strong>TTI (Time to Interactive):</strong> When page becomes fully interactive</li>
+                </ul>
+            </div>
+        </article>
+
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Test Site. Built for RebelBoost API Testing.</p>
+    </footer>
+
+    <!-- Time Display Script -->
+    <script src="/time-display.js"></script>
+</body>
+</html>

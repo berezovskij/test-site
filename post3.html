@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cache Invalidation Strategies - Test Site</title>
+    <meta name="description" content="Explore different approaches to cache invalidation and when to use each strategy">
+    <meta name="keywords" content="cache invalidation, cache strategies, TTL, surrogate keys">
+    <meta name="author" content="Test Author">
+    <meta property="og:title" content="Cache Invalidation Strategies">
+    <meta property="og:description" content="Explore different approaches to cache invalidation and when to use each strategy">
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="2025-01-05T09:15:00Z">
+    <meta property="article:author" content="Test Author">
+    <meta property="article:section" content="Architecture">
+    <!-- Test case: Empty canonical tag (should be fixed by RebelBoost) -->
+    <link rel="canonical" href="">
+    <!-- Critical CSS - Inlined for immediate rendering -->
+    <style id="critical-css">
+        /* Critical CSS - Above the fold content */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+
+        header {
+            background: #333;
+            color: white;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        .time-display {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .time-label {
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+            opacity: 0.8;
+        }
+
+        #current-time {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav li {
+            display: inline;
+            margin-right: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            border-bottom: 3px solid #333;
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-top: 2rem;
+        }
+
+        .article-content > p:first-of-type {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .article-meta {
+            background: #f5f5f5;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid #333;
+            border-radius: 4px;
+        }
+
+        .article-meta p {
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .article-meta strong {
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 0 15px;
+            }
+
+            header {
+                padding: 0.8rem;
+            }
+
+            .header-top {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            .time-display {
+                padding: 0.3rem 0.8rem;
+            }
+
+            .time-label {
+                font-size: 0.8rem;
+            }
+
+            #current-time {
+                font-size: 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            nav li {
+                display: block;
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+
+    <!-- Preload non-critical CSS -->
+    <link rel="preload" href="http://testsite.test/non-critical.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="http://testsite.test/non-critical.css"></noscript>
+
+    <!-- Async load non-critical CSS with fallback -->
+    <script>
+        function loadCSS(href) {
+            var link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = href;
+            link.onload = function() {
+                document.body.classList.add('non-critical-loaded');
+            };
+            document.head.appendChild(link);
+        }
+
+        // Load non-critical CSS after page load
+        if (window.addEventListener) {
+            window.addEventListener('load', function() {
+                loadCSS('/non-critical.css');
+            });
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <h1>Test Site</h1>
+            <div class="time-display">
+                <span class="time-label">Current Time:</span>
+                <span id="current-time">--:--:--</span>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/post1.html">Post 1</a></li>
+                <li><a href="/post2.html">Post 2</a></li>
+                <li><a href="/post3.html">Post 3</a></li>
+                <li><a href="/post4.html">Post 4</a></li>
+                <li><a href="/post5.html">Post 5</a></li>
+                <li><a href="/post6.html">Post 6</a></li>
+                <li><a href="/post7.html">Post 7</a></li>
+                <li><a href="/post8.html">Post 8</a></li>
+                <li><a href="/post9.html">Post 9</a></li>
+                <li><a href="/post10.html">Post 10</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <article>
+            <header>
+                <h1>Cache Invalidation Strategies</h1>
+                <div class="article-meta">
+                    <p><strong>Published:</strong> January 5, 2025</p>
+                    <p><strong>Author:</strong> Test Author</p>
+                    <p><strong>Category:</strong> Architecture</p>
+                    <p><strong>Reading Time:</strong> 8 minutes</p>
+                </div>
+            </header>
+
+            <div class="article-content">
+                <p>Cache invalidation is often cited as one of the hardest problems in computer science. Determining when and how to refresh cached content requires careful consideration of performance, consistency, and user experience trade-offs.</p>
+
+                <h2>Why Cache Invalidation Matters</h2>
+                <p>Proper cache invalidation ensures that users receive fresh content when it matters most, while still benefiting from the performance gains of caching. Poor invalidation strategies can lead to stale content being served to users or unnecessary cache misses that degrade performance.</p>
+
+                <h2>Time-Based Invalidation</h2>
+                <p>The most straightforward approach uses time-to-live (TTL) values to automatically expire cached content.</p>
+
+                <div class="strategy-box">
+                    <h4>TTL Strategy</h4>
+                    <p><strong>When to use:</strong> Content with predictable update patterns or when eventual consistency is acceptable.</p>
+                    <p><strong>Pros:</strong> Simple to implement, predictable behavior</p>
+                    <p><strong>Cons:</strong> May serve stale content or cause unnecessary cache misses</p>
+                </div>
+
+                <div class="code-block">
+Cache-Control: max-age=3600, stale-while-revalidate=86400
+Surrogate-Control: max-age=7200
+                </div>
+
+                <h2>Event-Driven Invalidation</h2>
+                <p>This strategy proactively invalidates cache entries when the underlying content changes.</p>
+
+                <div class="strategy-box">
+                    <h4>Push Invalidation</h4>
+                    <p><strong>When to use:</strong> Critical content that must be immediately consistent</p>
+                    <p><strong>Pros:</strong> Immediate consistency, efficient cache usage</p>
+                    <p><strong>Cons:</strong> Complex implementation, potential for over-invalidation</p>
+                </div>
+
+                <h3>Surrogate Key Invalidation</h3>
+                <p>Surrogate keys allow fine-grained control over cache invalidation by grouping related content.</p>
+
+                <div class="code-block">
+Surrogate-Key: article/123 author/456 section/technology
+                </div>
+
+                <p>When article 123 is updated, all cache entries with the <code>article/123</code> surrogate key are invalidated:</p>
+
+                <div class="code-block">
+DELETE /_purge/surrogate_key
+Content-Type: application/json
+
+{
+  "surrogate_key": "article/123"
+}
+                </div>
+
+                <h2>Validation-Based Strategies</h2>
+                <p>These strategies use conditional requests to check if cached content is still valid.</p>
+
+                <div class="strategy-box">
+                    <h4>ETag Validation</h4>
+                    <p><strong>When to use:</strong> Content where freshness checking is more efficient than re-fetching</p>
+                    <p><strong>Pros:</strong> Reduces bandwidth, ensures consistency</p>
+                    <p><strong>Cons:</strong> Still requires round-trip to origin server</p>
+                </div>
+
+                <div class="code-block">
+ETag: "abc123def456"
+If-None-Match: "abc123def456"
+                </div>
+
+                <h2>Stale-While-Revalidate Pattern</h2>
+                <p>This hybrid approach serves stale content while asynchronously updating the cache in the background.</p>
+
+                <div class="strategy-box">
+                    <h4>SWR Strategy</h4>
+                    <p><strong>When to use:</strong> High-traffic sites where performance is critical</p>
+                    <p><strong>Pros:</strong> Excellent user experience, reduced origin load</p>
+                    <p><strong>Cons:</strong> Temporary inconsistency, complex implementation</p>
+                </div>
+
+                <h2>Hierarchical Invalidation</h2>
+                <p>Large applications often require invalidating multiple related cache entries. Hierarchical strategies organize cache keys in parent-child relationships.</p>
+
+                <h3>Tag-Based Invalidation</h3>
+                <p>Assign multiple tags to cache entries and invalidate by tag:</p>
+
+                <div class="code-block">
+Cache-Tags: user:123, post:456, category:tech, homepage
+                </div>
+
+                <h2>Implementation Considerations</h2>
+
+                <h3>Cache Stampede Prevention</h3>
+                <p>When popular content expires, multiple requests may simultaneously try to regenerate it. Implement locking mechanisms to prevent cache stampedes:</p>
+
+                <ul>
+                    <li>Use distributed locks during cache regeneration</li>
+                    <li>Implement jittered TTLs to spread expiration times</li>
+                    <li>Serve stale content while one process regenerates fresh data</li>
+                </ul>
+
+                <h3>Gradual Invalidation</h3>
+                <p>For large cache purges, implement gradual invalidation to avoid sudden spikes in origin server load:</p>
+
+                <ul>
+                    <li>Batch invalidation requests</li>
+                    <li>Use rate limiting for purge operations</li>
+                    <li>Implement probabilistic invalidation</li>
+                </ul>
+
+                <h2>Monitoring and Debugging</h2>
+                <p>Effective cache invalidation requires proper monitoring:</p>
+
+                <ul>
+                    <li><strong>Cache Hit Ratio:</strong> Monitor for unexpected drops that may indicate over-invalidation</li>
+                    <li><strong>Invalidation Events:</strong> Track frequency and patterns of cache purges</li>
+                    <li><strong>Origin Load:</strong> Watch for spikes that correlate with invalidation events</li>
+                    <li><strong>Content Freshness:</strong> Implement checks to verify content consistency</li>
+                </ul>
+
+                <h2>Best Practices Summary</h2>
+                <ol>
+                    <li>Choose invalidation strategies based on content characteristics and consistency requirements</li>
+                    <li>Implement multiple strategies for different types of content</li>
+                    <li>Use surrogate keys for fine-grained control</li>
+                    <li>Consider stale-while-revalidate for performance-critical applications</li>
+                    <li>Monitor cache behavior and adjust strategies based on real-world usage patterns</li>
+                    <li>Test invalidation logic thoroughly, including edge cases and failure scenarios</li>
+                </ol>
+
+                <h2>Conclusion</h2>
+                <p>Effective cache invalidation requires understanding your application's data patterns, consistency requirements, and performance goals. By combining multiple strategies and continuously monitoring their effectiveness, you can build a robust caching system that delivers both performance and consistency.</p>
+            </div>
+        </article>
+
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Test Site. Built for RebelBoost API Testing.</p>
+    </footer>
+
+    <!-- Time Display Script -->
+    <script src="/time-display.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Interaction Optimization Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .test-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 10px 5px;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        .code-block {
+            background: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Interaction Optimization Test</h1>
+    <p>This page tests INP (Interaction to Next Paint) optimizations that RebelBoost should apply.</p>
+
+    <!-- Test 1: Event listeners with long tasks -->
+    <div class="test-section">
+        <h2>Test 1: Event Listener Optimization</h2>
+        <p>Button with event listener that performs a long synchronous task. RebelBoost should optimize this.</p>
+        <button id="long-task-button">Click Me (Long Task)</button>
+        <div id="long-task-result" class="result">Click the button to see result...</div>
+    </div>
+
+    <!-- Test 2: Third-party scripts that block interactions -->
+    <div class="test-section">
+        <h2>Test 2: Third-Party Script Handling</h2>
+        <p>Tests how RebelBoost handles third-party scripts that might block interactions.</p>
+        <button id="third-party-button">Interact After Third-Party Load</button>
+        <div id="third-party-result" class="result">Waiting for third-party script...</div>
+    </div>
+
+    <!-- Test 3: Render-blocking scripts -->
+    <div class="test-section">
+        <h2>Test 3: Script Optimization Attributes</h2>
+        <p>Scripts below should be optimized with defer/async attributes by RebelBoost.</p>
+        <div class="code-block">
+            Expected optimizations:
+            - Non-critical scripts should get defer or async
+            - Event handlers should be optimized
+            - Long tasks should be broken up or deferred
+        </div>
+        <div id="script-optimization-result" class="result">
+            Check page source to verify script optimization attributes.
+        </div>
+    </div>
+
+    <!-- Test 4: Input responsiveness -->
+    <div class="test-section">
+        <h2>Test 4: Input Event Optimization</h2>
+        <p>Input field with expensive processing. RebelBoost should optimize with debouncing/throttling hints.</p>
+        <input type="text" id="expensive-input" placeholder="Type something..." style="width: 100%; padding: 10px; font-size: 16px;">
+        <div id="input-result" class="result">Type to see processing result...</div>
+    </div>
+
+    <!-- Blocking script that simulates long parsing time -->
+    <script id="blocking-script-1" src="/js/blocking-script-1.js"></script>
+
+    <!-- Main interaction scripts -->
+    <script id="interaction-script">
+        // Test 1: Long task button
+        document.getElementById('long-task-button').addEventListener('click', function() {
+            const startTime = performance.now();
+
+            // Simulate long synchronous task (bad for INP)
+            let result = 0;
+            for (let i = 0; i < 10000000; i++) {
+                result += Math.sqrt(i) * Math.random();
+            }
+
+            const endTime = performance.now();
+            const duration = (endTime - startTime).toFixed(2);
+
+            document.getElementById('long-task-result').innerHTML =
+                `Task completed in ${duration}ms<br>Result: ${result.toFixed(2)}<br>` +
+                `<small>RebelBoost should optimize this to improve INP</small>`;
+        });
+
+        // Test 2: Third-party simulation
+        setTimeout(function() {
+            document.getElementById('third-party-result').textContent =
+                'Third-party script loaded. Button is now interactive.';
+
+            document.getElementById('third-party-button').addEventListener('click', function() {
+                document.getElementById('third-party-result').textContent =
+                    'Button clicked! INP should be measured from click to this paint.';
+            });
+        }, 100);
+
+        // Test 4: Expensive input processing
+        document.getElementById('expensive-input').addEventListener('input', function(e) {
+            // Expensive processing on every input (bad for INP)
+            const value = e.target.value;
+            let processedValue = value;
+
+            // Simulate expensive processing
+            for (let i = 0; i < 100000; i++) {
+                processedValue = processedValue.split('').reverse().join('');
+            }
+
+            document.getElementById('input-result').innerHTML =
+                `Processing input: "${value}"<br>` +
+                `<small>This should be optimized with debouncing/throttling</small>`;
+        });
+
+        // Log INP metrics if available
+        if ('PerformanceObserver' in window) {
+            try {
+                const observer = new PerformanceObserver((list) => {
+                    for (const entry of list.getEntries()) {
+                        console.log('INP Metric:', entry);
+                    }
+                });
+                observer.observe({ entryTypes: ['event'] });
+            } catch (e) {
+                console.log('INP observation not available');
+            }
+        }
+    </script>
+
+    <!-- Another blocking script -->
+    <script id="blocking-script-2" src="/js/blocking-script-2.js"></script>
+
+    <div style="margin-top: 50px; padding: 20px; background: #e8f4f8; border-radius: 8px;">
+        <h3>What RebelBoost Should Optimize:</h3>
+        <ul>
+            <li>Add <code>defer</code> or <code>async</code> to non-critical scripts</li>
+            <li>Optimize event listeners for better responsiveness</li>
+            <li>Break up long tasks or schedule them appropriately</li>
+            <li>Add hints for debouncing/throttling expensive input handlers</li>
+            <li>Reduce main thread blocking to improve INP scores</li>
+        </ul>
+    </div>
+</body>
+</html>

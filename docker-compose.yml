@@ -1,0 +1,30 @@
+services:
+  test-site:
+    build: .
+    ports:
+      - "8080:80"
+      - "8443:443"
+    container_name: rebelboost-test-site
+    restart: unless-stopped
+    environment:
+      - NGINX_HOST=testsite.test
+      - NGINX_PORT=80
+    labels:
+      - "description=Simple test site for RebelBoost API testing with multi-host HTTPS support"
+    volumes:
+      - test-ca-certs:/shared-ca
+    networks:
+      app-network:
+        aliases:
+          - testsite.test
+          - testsiteorigin.test
+          - mock.test
+          - rebelboost.test
+
+volumes:
+  test-ca-certs:
+    external: true
+
+networks:
+  app-network:
+    name: rebelboost_app-network

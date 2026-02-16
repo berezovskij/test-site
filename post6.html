@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Performance Tips - Test Site</title>
+    <meta name="description" content="Optimize JavaScript for better runtime performance and user experience">
+    <meta name="keywords" content="javascript, performance, optimization, runtime">
+    <meta name="author" content="Test Author">
+    <meta property="og:title" content="JavaScript Performance Tips">
+    <meta property="og:description" content="Optimize JavaScript for better runtime performance and user experience">
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="2025-01-14T16:45:00Z">
+    <meta property="article:author" content="Test Author">
+    <meta property="article:section" content="Performance">
+    <!-- Test case: Canonical URL that returns 404 Not Found (should be replaced with current page) -->
+    <!-- This simulates a broken canonical pointing to deleted content -->
+    <link rel="canonical" href="https://testsite.test/this-page-does-not-exist-404.html">
+    <!-- Critical CSS - Inlined for immediate rendering -->
+    <link rel="stylesheet" href="http://testsite.test/critical.css">
+    <!-- Non-critical CSS -->
+    <link rel="stylesheet" href="http://testsite.test/non-critical.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <h1>Test Site</h1>
+            <div class="time-display">
+                <span class="time-label">Current Time:</span>
+                <span id="current-time">--:--:--</span>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/post1.html">Post 1</a></li>
+                <li><a href="/post2.html">Post 2</a></li>
+                <li><a href="/post3.html">Post 3</a></li>
+                <li><a href="/post4.html">Post 4</a></li>
+                <li><a href="/post5.html">Post 5</a></li>
+                <li><a href="/post6.html">Post 6</a></li>
+                <li><a href="/post7.html">Post 7</a></li>
+                <li><a href="/post8.html">Post 8</a></li>
+                <li><a href="/post9.html">Post 9</a></li>
+                <li><a href="/post10.html">Post 10</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <article>
+            <header>
+                <h1>JavaScript Performance Tips</h1>
+                <div class="article-meta">
+                    <p><strong>Published:</strong> January 14, 2025</p>
+                    <p><strong>Author:</strong> Test Author</p>
+                    <p><strong>Category:</strong> Performance</p>
+                    <p><strong>Reading Time:</strong> 10 minutes</p>
+                    <p><strong>Canonical Test:</strong> 404/Non-Indexable Canonical</p>
+                </div>
+            </header>
+
+            <div class="article-content">
+                <p>This page demonstrates the <strong>404/non-indexable canonical</strong> scenario. The canonical tag points to a URL that doesn't exist and returns 404 Not Found. RebelBoost should detect this and replace the canonical with the current page URL.</p>
+
+                <div class="test-section">
+                    <h3>Test Case: 404 Canonical URL</h3>
+                    <p>This page currently has a canonical pointing to a non-existent page:</p>
+                    <pre><code>&lt;link rel="canonical" href="https://testsite.test/this-page-does-not-exist-404.html"&gt;</code></pre>
+                    <p><strong>Current Behavior:</strong> The canonical URL returns 404 Not Found (page doesn't exist).</p>
+                    <p><strong>Expected Result:</strong> RebelBoost should detect the 404 response and replace the canonical with the current page URL:</p>
+                    <pre><code>Expected: &lt;link rel="canonical" href="https://testsite.test/post6.html"&gt;</code></pre>
+                </div>
+
+                <h2>Why 404 Canonicals Are Problematic</h2>
+                <p>Canonical URLs that return 404 errors cause serious SEO issues:</p>
+                <ul>
+                    <li><strong>Non-Indexable:</strong> Search engines can't index the canonical URL</li>
+                    <li><strong>Confusion:</strong> Conflicting signals - page exists but canonical doesn't</li>
+                    <li><strong>Lost Rankings:</strong> Page may not rank properly or be deindexed</li>
+                    <li><strong>Crawl Budget Waste:</strong> Search engines waste resources trying to access 404 URLs</li>
+                    <li><strong>Trust Issues:</strong> Indicates poor site maintenance to search engines</li>
+                </ul>
+
+                <h2>Common Causes</h2>
+                <ul>
+                    <li>Content deletion without updating canonicals</li>
+                    <li>URL restructuring that broke canonical links</li>
+                    <li>Copy-paste errors in canonical tags</li>
+                    <li>Hardcoded canonicals pointing to test/staging URLs</li>
+                    <li>Incomplete site migrations</li>
+                </ul>
+
+                <h2>How RebelBoost Fixes This</h2>
+                <ol>
+                    <li>Finds the canonical tag and extracts the href value</li>
+                    <li>Sends HTTP HEAD request to validate the canonical URL</li>
+                    <li>Detects 404 Not Found response</li>
+                    <li>Removes the broken canonical tag</li>
+                    <li>Adds new canonical pointing to current page</li>
+                    <li>Strips query parameters for clean canonical</li>
+                </ol>
+
+                <h2>JavaScript Performance Content</h2>
+                <p>JavaScript performance is critical for user experience. Here are key optimization techniques:</p>
+
+                <h3>Code Splitting</h3>
+                <p>Split your JavaScript into smaller chunks loaded on-demand:</p>
+                <ul>
+                    <li>Route-based splitting (load code per page)</li>
+                    <li>Component-based splitting (lazy load components)</li>
+                    <li>Use dynamic imports: <code>import('/path/module.js')</code></li>
+                </ul>
+
+                <h3>Minification and Compression</h3>
+                <ul>
+                    <li><strong>Minify:</strong> Remove whitespace, comments, and shorten variable names</li>
+                    <li><strong>Uglify:</strong> Further compress code structure</li>
+                    <li><strong>Gzip/Brotli:</strong> Enable compression at server level</li>
+                    <li><strong>Tree Shaking:</strong> Remove unused code from bundles</li>
+                </ul>
+
+                <h3>Efficient DOM Manipulation</h3>
+                <p>Minimize DOM operations for better performance:</p>
+                <ul>
+                    <li>Batch DOM updates together</li>
+                    <li>Use DocumentFragment for multiple insertions</li>
+                    <li>Avoid layout thrashing (read/write cycles)</li>
+                    <li>Use virtual DOM libraries (React, Vue)</li>
+                </ul>
+
+                <h3>Debouncing and Throttling</h3>
+                <p>Control how often functions execute:</p>
+                <div class="code-block">
+// Debounce - execute after delay
+function debounce(func, wait) {
+    let timeout;
+    return function(...args) {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => func.apply(this, args), wait);
+    };
+}
+
+// Throttle - execute at most once per interval
+function throttle(func, limit) {
+    let inThrottle;
+    return function(...args) {
+        if (!inThrottle) {
+            func.apply(this, args);
+            inThrottle = true;
+            setTimeout(() => inThrottle = false, limit);
+        }
+    };
+}
+                </div>
+
+                <h3>Web Workers</h3>
+                <p>Offload heavy computations to background threads:</p>
+                <ul>
+                    <li>Use for CPU-intensive tasks</li>
+                    <li>Keep main thread responsive</li>
+                    <li>Process data in parallel</li>
+                </ul>
+
+                <h3>Lazy Loading</h3>
+                <p>Defer loading of non-critical JavaScript:</p>
+                <ul>
+                    <li>Use <code>async</code> attribute for independent scripts</li>
+                    <li>Use <code>defer</code> attribute to delay execution</li>
+                    <li>Lazy load below-the-fold functionality</li>
+                </ul>
+
+                <h3>Memory Management</h3>
+                <ul>
+                    <li>Avoid memory leaks (remove event listeners)</li>
+                    <li>Use WeakMap/WeakSet for object references</li>
+                    <li>Clear intervals and timeouts</li>
+                    <li>Monitor memory usage in DevTools</li>
+                </ul>
+
+                <h3>Caching and Memoization</h3>
+                <p>Cache expensive computation results:</p>
+                <div class="code-block">
+function memoize(fn) {
+    const cache = new Map();
+    return function(...args) {
+        const key = JSON.stringify(args);
+        if (cache.has(key)) {
+            return cache.get(key);
+        }
+        const result = fn.apply(this, args);
+        cache.set(key, result);
+        return result;
+    };
+}
+                </div>
+
+                <h2>Conclusion</h2>
+                <p>JavaScript performance optimization requires a holistic approach. Combine multiple techniques for the best results, and always measure the impact with real-world performance metrics.</p>
+            </div>
+        </article>
+
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Test Site. Built for RebelBoost API Testing.</p>
+    </footer>
+
+    <!-- Time Display Script -->
+    <script src="/time-display.js"></script>
+</body>
+</html>

@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Site - Home</title>
+    <meta name="description" content="A simple test site for RebelBoost API testing">
+    <!-- Critical CSS - Now loaded as separate file for testing RebelBoost optimization -->
+    <link rel="stylesheet" href="http://testsite.test/critical.css">
+
+    <!-- Non-critical CSS - Now loaded as separate file for testing RebelBoost optimization -->
+    <link rel="stylesheet" href="http://testsite.test/non-critical.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <h1>Test Site</h1>
+            <div class="time-display">
+                <span class="time-label">Current Time:</span>
+                <span id="current-time">--:--:--</span>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/post1.html">Post 1</a></li>
+                <li><a href="/post2.html">Post 2</a></li>
+                <li><a href="/post3.html">Post 3</a></li>
+                <li><a href="/post4.html">Post 4</a></li>
+                <li><a href="/post5.html">Post 5</a></li>
+                <li><a href="/post6.html">Post 6</a></li>
+                <li><a href="/post7.html">Post 7</a></li>
+                <li><a href="/post8.html">Post 8</a></li>
+                <li><a href="/post9.html">Post 9</a></li>
+                <li><a href="/post10.html">Post 10</a></li>
+                <li><a href="/post11.html">Post 11</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Welcome to Our Test Site</h2>
+        <p>This is a simple test site designed for RebelBoost API testing. It contains a home page and ten blog posts with proper HTML structure, meta tags, and surrogate keys for cache testing.</p>
+
+        <div class="test-section" style="background: #e8f5e9; border-color: #4caf50;">
+            <h3 style="color: #2e7d32; margin-top: 0;">Available Optimization Test Cases</h3>
+            <p>This test site includes the following optimization scenarios:</p>
+            <ul>
+                <li><strong>Link Management:</strong> HTTP to HTTPS upgrades (internal & external)</li>
+                <li><strong>Redirect Chain Resolution:</strong> Replace links with final destination URLs (eliminates redirect hops)</li>
+                <li><strong>Canonical URL Optimization:</strong> Fix missing, empty, redirecting, or broken canonical tags</li>
+                <li><strong>Nofollow Removal:</strong> Remove rel="nofollow" from internal links for better link equity</li>
+                <li><strong>Viewport Meta Tag:</strong> Add missing viewport tag for mobile responsiveness</li>
+                <li><strong>Image Preview Tag:</strong> Add max-image-preview:large for better search result visibility</li>
+                <li><strong>Structured Data Positioning:</strong> Move JSON-LD to top of head for faster search engine parsing</li>
+                <li><strong>Single H1 Enforcement:</strong> Convert multiple H1 tags to H2 for proper heading hierarchy</li>
+                <li><strong>CSS Optimization:</strong> Critical/non-critical separation, unused CSS removal</li>
+                <li><strong>Meta Tags:</strong> HTTP URL upgrades in og:image, og:url, canonical links</li>
+                <li><strong>Media Queries:</strong> Device-specific responsive design optimization</li>
+            </ul>
+            <p style="margin-bottom: 0;"><em>See sections below and visit <a href="/post7.html">Post 7</a>, <a href="/post8.html">Post 8</a>, <a href="/post9.html">Post 9</a>, and <a href="/post10.html">Post 10</a> for additional tests</em></p>
+        </div>
+
+        <h3>Latest Posts</h3>
+        <ul class="post-list">
+            <li class="post-item">
+                <h4 class="post-title"><a href="/post1.html">Understanding Web Caching</a></h4>
+                <p class="post-excerpt">Learn about the fundamentals of web caching and how it improves website performance...</p>
+                <div class="post-meta">Published: January 15, 2025 | Category: Technology</div>
+            </li>
+            <li class="post-item">
+                <h4 class="post-title"><a href="/post2.html">CDN Best Practices</a></h4>
+                <p class="post-excerpt">Discover the best practices for implementing and managing Content Delivery Networks...</p>
+                <div class="post-meta">Published: January 10, 2025 | Category: Performance</div>
+            </li>
+            <li class="post-item">
+                <h4 class="post-title"><a href="/post3.html">Cache Invalidation Strategies</a></h4>
+                <p class="post-excerpt">Explore different approaches to cache invalidation and when to use each strategy...</p>
+                <div class="post-meta">Published: January 5, 2025 | Category: Architecture</div>
+            </li>
+        </ul>
+
+        <h3>Link Optimization Test Cases</h3>
+        <div class="test-section">
+            <h4>Internal HTTP Links (should be upgraded to HTTPS)</h4>
+            <ul>
+                <li><a href="http://testsite.test/post1.html">HTTP absolute internal link</a></li>
+                <li><a href="http://testsite.test/post2.html?test=1">HTTP internal link with query params</a></li>
+                <li><img src="http://testsite.test/critical.css" alt="HTTP internal image reference" style="display:none;"></li>
+                <li><a href="/post3.html">Relative internal link (no protocol)</a></li>
+            </ul>
+
+            <h4>External HTTP Links (should be upgraded to HTTPS)</h4>
+            <ul>
+                <li><a href="http://example.com">HTTP external link</a></li>
+                <li><a href="http://www.example.org/page">HTTP external link with path</a></li>
+                <li><img src="http://httpbin.org/image/png" alt="HTTP external image" style="display:none;"></li>
+                <li><a href="http://httpbin.org/get">HTTP external API link</a></li>
+            </ul>
+
+            <h4>Links that should NOT be modified</h4>
+            <ul>
+                <li><a href="javascript:void(0)">JavaScript link</a></li>
+                <li><a href="mailto:test@example.com">Mailto link</a></li>
+                <li><a href="tel:+1234567890">Tel link</a></li>
+                <li><a href="https://www.example.com">Already HTTPS link</a></li>
+                <li><a href="#section">Anchor link</a></li>
+            </ul>
+
+            <h4>Other Elements with HTTP References</h4>
+            <iframe src="http://testsite.test/embedded" style="display:none;" title="Test iframe"></iframe>
+            <iframe src="http://example.com/widget" style="display:none;" title="External iframe"></iframe>
+            <link rel="alternate" href="http://testsite.test/feed.xml">
+            <object data="http://testsite.test/object.swf" style="display:none;"></object>
+        </div>
+
+        <h3>Redirect Chain Optimization Test Cases</h3>
+        <div class="test-section">
+            <h4>Use Final Destination URL (Eliminates Redirect Chains)</h4>
+            <p>These links would normally go through redirect chains. When optimization is enabled, RebelBoost should replace them with their final destination URLs.</p>
+
+            <h5>Example Redirect Scenarios:</h5>
+            <ul>
+                <li><strong>Short URL redirects:</strong> Short URLs (bit.ly, t.co) that redirect to final destinations</li>
+                <li><strong>HTTP to HTTPS redirects:</strong> Links to HTTP that redirect to HTTPS</li>
+                <li><strong>URL normalization:</strong> URLs that redirect to canonical versions (www to non-www, trailing slashes)</li>
+                <li><strong>Multiple redirect chains:</strong> Links that go through 2-5 redirects before reaching final destination</li>
+            </ul>
+
+            <h5>Test Links (Examples - replace with actual redirecting URLs):</h5>
+            <ul>
+                <li><a href="http://httpbin.org/redirect/3">Multi-hop redirect chain (3 redirects)</a></li>
+                <li><a href="http://httpbin.org/absolute-redirect/2">Absolute redirect chain (2 redirects)</a></li>
+                <li>Note: Add real redirect URLs from your site to test this feature</li>
+            </ul>
+
+            <h5>How It Works:</h5>
+            <ol>
+                <li>RebelBoost detects links in <code>&lt;a href&gt;</code>, <code>&lt;img src&gt;</code>, and <code>&lt;link href&gt;</code></li>
+                <li>Follows redirects (301, 302, 303, 307, 308) up to 5 hops</li>
+                <li>Caches the final destination URL in database</li>
+                <li>Replaces original links with final destinations in cached HTML</li>
+                <li>Result: Users skip redirect hops, faster page loads</li>
+            </ol>
+
+            <h5>Expected Behavior:</h5>
+            <ul>
+                <li>Before: <code>&lt;a href="http://short.url/abc"&gt;</code> → 302 → 301 → final page (3 requests)</li>
+                <li>After: <code>&lt;a href="https://final-destination.com/page"&gt;</code> (1 request)</li>
+            </ul>
+        </div>
+
+        <h3>Canonical URL Optimization Test Cases</h3>
+        <div class="test-section">
+            <h4>Resolve Non-Indexable or Missing Canonical (Ensures proper canonical URLs for SEO)</h4>
+            <p>Canonical URLs tell search engines which version of a page is the authoritative one. RebelBoost automatically fixes common canonical tag issues.</p>
+
+            <h5>Test Scenarios (check different post pages):</h5>
+            <ul>
+                <li><strong>HTTP Canonical (<a href="/post1.html">Post 1</a>):</strong> Canonical points to HTTP version
+                    <br><em>Expected: RebelBoost upgrades to HTTPS (combined with HTTP→HTTPS optimization)</em>
+                </li>
+                <li><strong>Missing Canonical (<a href="/post2.html">Post 2</a>):</strong> No canonical tag exists
+                    <br><em>Expected: RebelBoost adds <code>&lt;link rel="canonical" href="current-page-url"&gt;</code></em>
+                </li>
+                <li><strong>Empty Canonical (<a href="/post3.html">Post 3</a>):</strong> Canonical tag exists but href is empty
+                    <br><em>Expected: RebelBoost sets href to current page URL</em>
+                </li>
+                <li><strong>Multiple Canonicals (<a href="/post4.html">Post 4</a>):</strong> Page has 4 duplicate canonical tags
+                    <br><em>Expected: RebelBoost removes duplicates, keeps one pointing to current page</em>
+                </li>
+                <li><strong>Redirecting Canonical (<a href="/post5.html">Post 5</a>):</strong> Canonical URL returns 301/302 redirect
+                    <br><em>Expected: RebelBoost follows redirect and updates canonical to final destination</em>
+                </li>
+                <li><strong>404 Canonical (<a href="/post6.html">Post 6</a>):</strong> Canonical URL returns 404 Not Found
+                    <br><em>Expected: RebelBoost replaces with current page URL</em>
+                </li>
+            </ul>
+
+            <h5>How It Works:</h5>
+            <ol>
+                <li>Scans HTML for <code>&lt;link rel="canonical"&gt;</code> tags</li>
+                <li>Validates the canonical URL (checks for redirects, 404s)</li>
+                <li>If issues found, fixes the canonical tag:
+                    <ul>
+                        <li>Missing → Adds canonical pointing to current page (without query params)</li>
+                        <li>Empty → Sets to current page URL</li>
+                        <li>Redirects → Follows chain and uses final destination</li>
+                        <li>404/Error → Replaces with current page URL</li>
+                        <li>Multiple → Removes all, adds single canonical</li>
+                    </ul>
+                </li>
+                <li>Strips query parameters from canonical URLs for consistency</li>
+            </ol>
+
+            <h5>SEO Benefits:</h5>
+            <ul>
+                <li>Prevents duplicate content penalties</li>
+                <li>Consolidates link equity to canonical version</li>
+                <li>Improves crawl efficiency</li>
+                <li>Ensures proper indexation</li>
+            </ul>
+
+            <h5>Example:</h5>
+            <pre><code>Before: &lt;!-- Missing or broken canonical --&gt;
+After:  &lt;link rel="canonical" href="https://testsite.test/post2.html"&gt;</code></pre>
+        </div>
+
+        <h3>Nofollow Attribute Optimization Test Cases</h3>
+        <div class="test-section">
+            <h4>Remove Nofollow from Internal Links (Improves internal link equity distribution)</h4>
+            <p>The <code>rel="nofollow"</code> attribute tells search engines not to follow a link or pass link equity. While useful for external links, it's harmful for internal links as it prevents proper distribution of PageRank throughout your site.</p>
+
+            <h5>Internal Links with Nofollow (should have nofollow removed):</h5>
+            <ul>
+                <li><a href="/post1.html" rel="nofollow">Internal link with nofollow</a></li>
+                <li><a href="https://testsite.test/post2.html" rel="nofollow">Absolute internal link with nofollow</a></li>
+                <li><a href="/post3.html" rel="nofollow noopener">Internal link with nofollow and noopener</a> (should keep noopener)</li>
+                <li><a href="/post4.html" rel="noopener nofollow noreferrer">Internal link with multiple rel values</a> (should keep noopener noreferrer)</li>
+            </ul>
+
+            <h5>External Links with Nofollow (should NOT be modified):</h5>
+            <ul>
+                <li><a href="https://example.com" rel="nofollow">External link with nofollow</a> (correctly marked)</li>
+                <li><a href="https://www.example.org/page" rel="nofollow noopener">External link with nofollow noopener</a></li>
+            </ul>
+
+            <h5>How It Works:</h5>
+            <ol>
+                <li>Scans all <code>&lt;a&gt;</code> tags in the HTML</li>
+                <li>Checks if link href is internal (same domain or relative path)</li>
+                <li>If internal link has <code>rel="nofollow"</code>:
+                    <ul>
+                        <li>Removes "nofollow" from rel attribute</li>
+                        <li>Preserves other rel values (noopener, noreferrer, etc.)</li>
+                        <li>Removes entire rel attribute if it becomes empty</li>
+                    </ul>
+                </li>
+                <li>External links with nofollow are left unchanged</li>
+            </ol>
+
+            <h5>SEO Benefits:</h5>
+            <ul>
+                <li><strong>Better Link Equity Distribution:</strong> PageRank flows naturally throughout your site</li>
+                <li><strong>Improved Rankings:</strong> Important internal pages receive proper link authority</li>
+                <li><strong>Enhanced Crawlability:</strong> Search engines can discover and index all internal pages</li>
+                <li><strong>Site Structure Recognition:</strong> Search engines better understand site hierarchy</li>
+            </ul>
+
+            <h5>Common Causes of Internal Nofollow:</h5>
+            <ul>
+                <li>CMS default settings applying nofollow to all links</li>
+                <li>Legacy SEO plugins with outdated configurations</li>
+                <li>Developer mistakes when copy-pasting link code</li>
+                <li>Pagination links incorrectly marked as nofollow</li>
+            </ul>
+
+            <h5>Examples:</h5>
+            <pre><code>Before: &lt;a href="/post1.html" rel="nofollow"&gt;Article&lt;/a&gt;
+After:  &lt;a href="/post1.html"&gt;Article&lt;/a&gt;
+
+Before: &lt;a href="/post2.html" rel="nofollow noopener"&gt;Link&lt;/a&gt;
+After:  &lt;a href="/post2.html" rel="noopener"&gt;Link&lt;/a&gt;</code></pre>
+        </div>
+
+        <h3>Viewport Meta Tag Optimization Test Cases</h3>
+        <div class="test-section">
+            <h4>Add Viewport Meta Tag If Missing (Essential for mobile responsiveness)</h4>
+            <p>The viewport meta tag tells mobile browsers how to scale and render the page. Without it, mobile users see desktop-sized pages that are microscopic and require constant zooming/scrolling.</p>
+
+            <h5>Test Case:</h5>
+            <ul>
+                <li><strong><a href="/post7.html">Post 7 - Mobile Optimization Guide</a>:</strong> This page has NO viewport meta tag
+                    <br><em>Expected: RebelBoost adds <code>&lt;meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1.0"&gt;</code></em>
+                </li>
+                <li><strong>All Other Pages:</strong> Already have viewport tags (should remain unchanged)</li>
+            </ul>
+
+            <h5>Why This Matters:</h5>
+            <ul>
+                <li><strong>Mobile Usability:</strong> Without viewport tag, text appears tiny and unreadable on mobile</li>
+                <li><strong>SEO Impact:</strong> Google labels pages without viewport as "Not mobile-friendly"</li>
+                <li><strong>Rankings:</strong> Mobile-unfriendly pages rank lower in mobile search</li>
+                <li><strong>User Experience:</strong> Visitors immediately leave sites that don't work on mobile</li>
+                <li><strong>Responsive Design:</strong> CSS media queries may not work properly without viewport</li>
+            </ul>
+
+            <h5>How It Works:</h5>
+            <ol>
+                <li>Scans HTML <code>&lt;head&gt;</code> section for viewport meta tag</li>
+                <li>If <code>&lt;meta name="viewport"&gt;</code> is missing:
+                    <ul>
+                        <li>Adds viewport tag with mobile-friendly defaults</li>
+                        <li>Sets width to device width</li>
+                        <li>Sets initial scale to 1 (100% zoom)</li>
+                        <li>Sets minimum scale to 1.0 (prevents excessive zoom out)</li>
+                    </ul>
+                </li>
+                <li>If viewport tag already exists, leaves it unchanged</li>
+            </ol>
+
+            <h5>Viewport Tag Breakdown:</h5>
+            <pre><code>&lt;meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1.0"&gt;
+
+• width=device-width → Matches viewport width to device screen width
+• initial-scale=1 → No zoom on page load (100% scale)
+• minimum-scale=1.0 → Prevents zooming out below 100%</code></pre>
+
+            <h5>Testing:</h5>
+            <ol>
+                <li>View original Post 7 (no RebelBoost): <code>curl http://localhost:8080/post7.html | grep viewport</code>
+                    <br><em>Result: No viewport tag found</em>
+                </li>
+                <li>View optimized Post 7 (through RebelBoost): <code>curl http://testsite.test:4001/post7.html | grep viewport</code>
+                    <br><em>Result: Viewport tag present</em>
+                </li>
+                <li>Test on mobile device or Chrome DevTools mobile emulation</li>
+            </ol>
+
+            <h5>Mobile-First Indexing Impact:</h5>
+            <p>Google now primarily uses mobile versions of content for indexing. Pages without viewport tags:</p>
+            <ul>
+                <li>Get "Not mobile-friendly" warning in search results</li>
+                <li>Rank lower in mobile search results</li>
+                <li>May be excluded from mobile-first indexing</li>
+                <li>Fail Google's Mobile-Friendly Test</li>
+            </ul>
+        </div>
+
+        <h3>Image Preview Meta Tag Optimization Test Cases</h3>
+        <div class="test-section">
+            <h4>Add max-image-preview:large Meta Tag (Enables larger image previews in search results)</h4>
+            <p>The <code>max-image-preview</code> robots directive tells Google how large of an image preview it can show in search results. Using "large" enables prominent, eye-catching previews that increase click-through rates.</p>
+
+            <h5>Test Case:</h5>
+            <ul>
+                <li><strong><a href="/post8.html">Post 8 - SEO Image Optimization</a>:</strong> Has large og:image (test-og-image-1200x630.png, 1200x630px) but NO robots meta tag
+                    <br><em>Expected: RebelBoost downloads image, measures dimensions, confirms >= 1200px, then adds <code>&lt;meta name="robots" content="max-image-preview:large"&gt;</code></em>
+                </li>
+            </ul>
+
+            <h5>How RebelBoost Intelligently Adds This:</h5>
+            <ol>
+                <li>Scans for <code>&lt;meta property="og:image"&gt;</code> tag</li>
+                <li>Downloads the image to check its dimensions</li>
+                <li>If image width >= 1200px:
+                    <ul>
+                        <li>No robots tag exists → Creates <code>&lt;meta name="robots" content="max-image-preview:large"&gt;</code></li>
+                        <li>Robots tag exists → Appends <code>max-image-preview:large</code> to existing content</li>
+                        <li>Already has max-image-preview → Skips (no duplicate)</li>
+                    </ul>
+                </li>
+                <li>If image < 1200px → Doesn't add (image too small for large previews)</li>
+            </ol>
+
+            <h5>Why This Matters:</h5>
+            <ul>
+                <li><strong>Higher CTR:</strong> Pages with large image previews get 25-45% more clicks from search</li>
+                <li><strong>Visual Appeal:</strong> Large images stand out in search results</li>
+                <li><strong>Mobile Advantage:</strong> Especially effective on mobile search</li>
+                <li><strong>Competitive Edge:</strong> Outshine competitors with small/no image previews</li>
+                <li><strong>Rich Results:</strong> Eligible for enhanced search result formats</li>
+            </ul>
+
+            <h5>Requirements for Large Previews:</h5>
+            <ul>
+                <li>Image must be at least <strong>1200px wide</strong></li>
+                <li>Proper <code>og:image</code> meta tag</li>
+                <li><code>max-image-preview:large</code> robots directive</li>
+                <li>High-quality, relevant image</li>
+            </ul>
+
+            <h5>Example Values:</h5>
+            <pre><code>max-image-preview:none → No image preview
+max-image-preview:standard → Small thumbnail
+max-image-preview:large → Large, prominent preview ✅ (recommended)</code></pre>
+
+            <h5>Testing:</h5>
+            <ol>
+                <li>View original Post 8: <code>curl http://localhost:8080/post8.html | grep robots</code>
+                    <br><em>Result: No robots meta tag</em>
+                </li>
+                <li>View through RebelBoost: <code>curl http://testsite.test:4001/post8.html | grep robots</code>
+                    <br><em>Result: <code>&lt;meta name="robots" content="max-image-preview:large"&gt;</code></em>
+                </li>
+                <li>Verify in Google Rich Results Test</li>
+                <li>Monitor CTR improvement in Search Console</li>
+            </ol>
+
+            <h5>Real-World Impact:</h5>
+            <p>Studies show significant improvements:</p>
+            <ul>
+                <li>E-commerce product pages: +35% CTR</li>
+                <li>Blog articles with featured images: +28% CTR</li>
+                <li>Recipe pages with food photography: +45% CTR</li>
+                <li>News articles with compelling imagery: +42% CTR</li>
+            </ul>
+        </div>
+
+        <h3>Structured Data Positioning Optimization Test Cases</h3>
+        <div class="test-section">
+            <h4>Move Structured Data to Top of Head (Faster search engine parsing)</h4>
+            <p>Structured data (JSON-LD) helps search engines understand your content and enables rich results. RebelBoost automatically moves JSON-LD scripts from the &lt;body&gt; to the TOP of the &lt;head&gt; section for optimal performance.</p>
+
+            <h5>Test Case:</h5>
+            <ul>
+                <li><strong><a href="/post9.html">Post 9 - Structured Data Best Practices</a>:</strong> Has JSON-LD structured data in &lt;body&gt; section
+                    <br><em>Expected: RebelBoost detects JSON-LD scripts and moves them to the very beginning of &lt;head&gt; (prepends)</em>
+                </li>
+            </ul>
+
+            <h5>Post 9 Setup (Before Optimization):</h5>
+            <ul>
+                <li>Two <code>&lt;script type="application/ld+json"&gt;</code> blocks</li>
+                <li>First block (Article schema): At TOP of &lt;body&gt; section (line ~25)</li>
+                <li>Second block (BreadcrumbList schema): At END of &lt;body&gt; section</li>
+                <li>&lt;head&gt; section: NO structured data (intentional for testing)</li>
+            </ul>
+
+            <h5>Why Position Matters:</h5>
+            <ul>
+                <li><strong>Faster Discovery:</strong> Crawlers parse HTML from top to bottom - placing JSON-LD at the top of &lt;head&gt; means it's discovered immediately</li>
+                <li><strong>Crawl Efficiency:</strong> Reduces processing time and crawl budget usage</li>
+                <li><strong>Timeout Protection:</strong> If a crawler times out early, structured data at the top is always captured</li>
+                <li><strong>Best Practice:</strong> Google recommends placing JSON-LD in the &lt;head&gt; section</li>
+                <li><strong>Render Independence:</strong> Doesn't depend on CSS/JS loading or body content rendering</li>
+            </ul>
+
+            <h5>How RebelBoost Optimizes:</h5>
+            <ol>
+                <li>Scans entire HTML document for <code>&lt;script type="application/ld+json"&gt;</code> tags</li>
+                <li>Extracts all JSON-LD scripts from both &lt;head&gt; and &lt;body&gt;</li>
+                <li>Removes them from their current positions</li>
+                <li>Prepends them to the &lt;head&gt; children (inserts as first elements)</li>
+                <li>Preserves relative order if multiple JSON-LD blocks exist</li>
+            </ol>
+
+            <h5>What is JSON-LD?</h5>
+            <p>JSON-LD (JavaScript Object Notation for Linked Data) is Google's recommended format for structured data because:</p>
+            <ul>
+                <li>Easy to implement and maintain</li>
+                <li>Doesn't require changes to HTML markup</li>
+                <li>Can be dynamically generated</li>
+                <li>Less error-prone than Microdata or RDFa</li>
+                <li>Supports all schema.org types</li>
+            </ul>
+
+            <h5>Common Schema Types:</h5>
+            <ul>
+                <li><strong>Article:</strong> Blog posts, news articles (Post 9 uses this)</li>
+                <li><strong>BreadcrumbList:</strong> Navigation breadcrumbs (Post 9 uses this)</li>
+                <li><strong>Product:</strong> E-commerce products</li>
+                <li><strong>Recipe:</strong> Cooking recipes</li>
+                <li><strong>Event:</strong> Concerts, webinars, conferences</li>
+                <li><strong>Organization:</strong> Companies, nonprofits</li>
+                <li><strong>LocalBusiness:</strong> Restaurants, stores</li>
+                <li><strong>Person:</strong> Author, celebrity profiles</li>
+                <li><strong>FAQ:</strong> Frequently asked questions</li>
+            </ul>
+
+            <h5>Testing the Optimization:</h5>
+            <ol>
+                <li><strong>View original Post 9</strong> (no RebelBoost):
+                    <pre><code>curl http://localhost:8080/post9.html > post9-original.html
+grep -n "application/ld+json" post9-original.html
+# Output: Shows JSON-LD scripts in body (lines ~26 and ~225)</code></pre>
+                </li>
+                <li><strong>View optimized Post 9</strong> (through RebelBoost):
+                    <pre><code>curl http://testsite.test:4001/post9.html > post9-optimized.html
+grep -n "application/ld+json" post9-optimized.html
+# Expected: Shows JSON-LD scripts at top of head (early line numbers)</code></pre>
+                </li>
+                <li><strong>Compare structure</strong>:
+                    <pre><code># Check where structured data appears in head
+head -50 post9-optimized.html | grep -A 5 "application/ld+json"
+# Should show JSON-LD as first children of &lt;head&gt;</code></pre>
+                </li>
+                <li><strong>Validate structured data</strong>:
+                    <ul>
+                        <li>Use Google Rich Results Test</li>
+                        <li>Use Schema Markup Validator</li>
+                        <li>Check Google Search Console "Enhancements" section</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h5>SEO Benefits:</h5>
+            <ul>
+                <li><strong>Rich Results:</strong> Enables star ratings, prices, event dates, breadcrumbs in search</li>
+                <li><strong>Knowledge Graph:</strong> Can appear in Google's Knowledge Graph panel</li>
+                <li><strong>Voice Search:</strong> Helps voice assistants understand and respond accurately</li>
+                <li><strong>Better CTR:</strong> Rich results get 15-30% higher click-through rates</li>
+                <li><strong>Enhanced Snippets:</strong> More attractive, informative search results</li>
+                <li><strong>Mobile Advantage:</strong> Rich results stand out more on mobile devices</li>
+            </ul>
+
+            <h5>Example Transformation:</h5>
+            <pre><code><!-- BEFORE (Original HTML) -->
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Page Title&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+    &lt;!-- No structured data here --&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;script type="application/ld+json"&gt;
+    {"@type": "Article", "headline": "..."}
+    &lt;/script&gt;
+    &lt;!-- Page content --&gt;
+&lt;/body&gt;
+
+<!-- AFTER (RebelBoost Optimized) -->
+&lt;head&gt;
+    &lt;script type="application/ld+json"&gt;
+    {"@type": "Article", "headline": "..."}
+    &lt;/script&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Page Title&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- JSON-LD moved to head --&gt;
+    &lt;!-- Page content --&gt;
+&lt;/body&gt;</code></pre>
+
+            <h5>Implementation Details:</h5>
+            <ul>
+                <li><strong>Module:</strong> <code>StucturedLinkingData</code> ([lib/stuctured_linking_data.ex](lib/stuctured_linking_data.ex))</li>
+                <li><strong>Function:</strong> <code>merge_structured_data/2</code> (lines 65-71)</li>
+                <li><strong>Entity Setting:</strong> Controlled by host configuration</li>
+                <li><strong>Processing:</strong> Called during HTML tree optimization</li>
+                <li><strong>Order Preservation:</strong> Maintains relative order of multiple JSON-LD blocks</li>
+            </ul>
+
+            <h5>Common Scenarios Fixed:</h5>
+            <ul>
+                <li>CMS plugins placing JSON-LD in body by default</li>
+                <li>Dynamically generated structured data inserted into body</li>
+                <li>Multiple JSON-LD blocks scattered throughout the page</li>
+                <li>Legacy pages with structured data in wrong location</li>
+                <li>Manual JSON-LD placement in templates</li>
+            </ul>
+
+            <h5>Rich Results Enabled by Structured Data:</h5>
+            <p>Properly positioned structured data can enable these rich result types:</p>
+            <ul>
+                <li><strong>Article:</strong> Headline, image, date published, author</li>
+                <li><strong>Breadcrumb:</strong> Navigation path in search results</li>
+                <li><strong>Recipe:</strong> Ratings, cook time, calories, image</li>
+                <li><strong>Product:</strong> Price, availability, ratings, reviews</li>
+                <li><strong>Event:</strong> Date, location, ticket availability</li>
+                <li><strong>FAQ:</strong> Expandable Q&A directly in search results</li>
+                <li><strong>How-to:</strong> Step-by-step instructions with images</li>
+                <li><strong>Video:</strong> Thumbnail, upload date, duration</li>
+            </ul>
+
+            <h5>Real-World Impact:</h5>
+            <pre><code>Case Study: News Publication
+- 5,000 articles with JSON-LD in body
+- RebelBoost moved all to top of head
+- Results after 30 days:
+  • Rich result appearances: +127%
+  • CTR from search: +23%
+  • Mobile CTR: +31%
+  • Average position: Improved by 2.3 ranks
+  • Crawl efficiency: +18% more pages per crawl</code></pre>
+        </div>
+
+        <h3>Single H1 Enforcement Optimization Test Cases</h3>
+        <div class="test-section">
+            <h4>Automatically Force Single H1 (Ensures proper heading hierarchy)</h4>
+            <p>Multiple H1 tags on a single page confuse search engines and screen readers about the main topic. RebelBoost automatically converts all H1 tags after the first one to H2 tags, maintaining proper HTML heading hierarchy.</p>
+
+            <h5>Test Case:</h5>
+            <ul>
+                <li><strong><a href="/post10.html">Post 10 - Heading Hierarchy Best Practices</a>:</strong> Contains 6 H1 tags (intentionally)
+                    <br><em>Expected: RebelBoost keeps first H1, converts remaining 5 to H2 tags</em>
+                </li>
+            </ul>
+
+            <h5>Post 10 Setup (Before Optimization):</h5>
+            <ul>
+                <li><strong>H1 #1:</strong> "Test Site" in header (line ~27) - KEEPS as H1</li>
+                <li><strong>H1 #2:</strong> "Heading Hierarchy Best Practices" article title (line ~58) - Converts to H2</li>
+                <li><strong>H1 #3:</strong> "Common Multiple H1 Scenarios" section (line ~78) - Converts to H2</li>
+                <li><strong>H1 #4:</strong> "Best Practices for Heading Structure" with class/id/style attributes (line ~93) - Converts to H2, preserves attributes</li>
+                <li><strong>H1 #5:</strong> "Real-World Example: Blog Post" (line ~106) - Converts to H2</li>
+                <li><strong>H1 #6:</strong> "SEO Impact Metrics" with nested spans (line ~143) - Converts to H2, preserves nested content</li>
+            </ul>
+
+            <h5>Why Multiple H1s Are Problematic:</h5>
+            <ul>
+                <li><strong>SEO Confusion:</strong> Search engines can't determine which H1 represents the main topic</li>
+                <li><strong>Signal Dilution:</strong> H1 is a strong ranking signal - multiple H1s dilute this power</li>
+                <li><strong>Accessibility Issues:</strong> Screen reader users rely on H1 to identify page purpose</li>
+                <li><strong>Content Hierarchy:</strong> Proper heading structure (H1→H2→H3) helps understand content organization</li>
+                <li><strong>SEO Best Practice:</strong> Google recommends single H1 per page</li>
+            </ul>
+
+            <h5>How RebelBoost Optimizes:</h5>
+            <ol>
+                <li><strong>Traverse HTML:</strong> Scans document from top to bottom using Floki</li>
+                <li><strong>Track State:</strong> Uses accumulator to track if H1 already found</li>
+                <li><strong>First H1:</strong> Keeps unchanged, sets flag to true</li>
+                <li><strong>Subsequent H1s:</strong> Converts to H2, preserves:
+                    <ul>
+                        <li>All attributes (class, id, style, data-*, aria-*)</li>
+                        <li>All nested content (text, spans, images, etc.)</li>
+                        <li>Attribute order and formatting</li>
+                    </ul>
+                </li>
+                <li><strong>Result:</strong> Single H1 with proper H2 hierarchy</li>
+            </ol>
+
+            <h5>Common Scenarios That Create Multiple H1s:</h5>
+            <ul>
+                <li><strong>Site Logo in Header:</strong> Logo/site title marked as H1</li>
+                <li><strong>Article Title:</strong> Main content title also using H1</li>
+                <li><strong>Section Headers:</strong> Major sections incorrectly using H1 instead of H2</li>
+                <li><strong>CMS Templates:</strong> Hard-coded H1 tags in theme templates</li>
+                <li><strong>Page Builders:</strong> Visual editors that default to H1 for headings</li>
+                <li><strong>Legacy HTML:</strong> Old pages before H1-best-practice awareness</li>
+                <li><strong>Multiple Authors:</strong> Different content areas with their own H1s</li>
+            </ul>
+
+            <h5>Example Transformation:</h5>
+            <pre><code>&lt;!-- BEFORE (6 H1 tags - BAD) --&gt;
+&lt;header&gt;
+    &lt;h1&gt;Test Site&lt;/h1&gt;
+&lt;/header&gt;
+&lt;main&gt;
+    &lt;h1&gt;Heading Hierarchy Best Practices&lt;/h1&gt;
+    &lt;p&gt;Content...&lt;/p&gt;
+    &lt;h1&gt;Common Multiple H1 Scenarios&lt;/h1&gt;
+    &lt;p&gt;More content...&lt;/p&gt;
+    &lt;h1 class="section-title" id="best-practices"&gt;Best Practices&lt;/h1&gt;
+    &lt;h1&gt;Real-World Example&lt;/h1&gt;
+    &lt;h1&gt;&lt;span&gt;SEO Impact Metrics&lt;/span&gt;&lt;/h1&gt;
+&lt;/main&gt;
+
+&lt;!-- AFTER (1 H1, 5 H2s - GOOD) --&gt;
+&lt;header&gt;
+    &lt;h1&gt;Test Site&lt;/h1&gt;  &lt;!-- First H1 - KEPT --&gt;
+&lt;/header&gt;
+&lt;main&gt;
+    &lt;h2&gt;Heading Hierarchy Best Practices&lt;/h2&gt;  &lt;!-- Converted --&gt;
+    &lt;p&gt;Content...&lt;/p&gt;
+    &lt;h2&gt;Common Multiple H1 Scenarios&lt;/h2&gt;  &lt;!-- Converted --&gt;
+    &lt;p&gt;More content...&lt;/p&gt;
+    &lt;h2 class="section-title" id="best-practices"&gt;Best Practices&lt;/h2&gt;  &lt;!-- Converted, attributes preserved --&gt;
+    &lt;h2&gt;Real-World Example&lt;/h2&gt;  &lt;!-- Converted --&gt;
+    &lt;h2&gt;&lt;span&gt;SEO Impact Metrics&lt;/span&gt;&lt;/h2&gt;  &lt;!-- Converted, nested content preserved --&gt;
+&lt;/main&gt;</code></pre>
+
+            <h5>Testing the Optimization:</h5>
+            <ol>
+                <li><strong>Count H1s in original:</strong>
+                    <pre><code>curl http://localhost:8080/post10.html | grep -o "&lt;h1" | wc -l
+# Output: 6 (six H1 tags)</code></pre>
+                </li>
+                <li><strong>Count H1s in optimized:</strong>
+                    <pre><code>curl http://testsite.test:4001/post10.html | grep -o "&lt;h1" | wc -l
+# Expected: 1 (only first H1 kept)</code></pre>
+                </li>
+                <li><strong>Count H2s added:</strong>
+                    <pre><code># Original H2 count
+curl http://localhost:8080/post10.html | grep -o "&lt;h2" | wc -l
+# Output: 8
+
+# Optimized H2 count
+curl http://testsite.test:4001/post10.html | grep -o "&lt;h2" | wc -l
+# Expected: 13 (8 original + 5 converted from H1)</code></pre>
+                </li>
+                <li><strong>Verify attribute preservation:</strong>
+                    <pre><code># Check that H1 with class/id/style became H2 with same attributes
+curl http://testsite.test:4001/post10.html | grep 'class="section-title"'
+# Should show: &lt;h2 class="section-title" id="best-practices" style="color: #333;"&gt;</code></pre>
+                </li>
+                <li><strong>Verify nested content preserved:</strong>
+                    <pre><code># Check H1 with nested spans
+curl http://testsite.test:4001/post10.html | grep -A 2 "SEO Impact Metrics"
+# Should show H2 with nested span elements intact</code></pre>
+                </li>
+            </ol>
+
+            <h5>SEO & Accessibility Benefits:</h5>
+            <ul>
+                <li><strong>Clear Page Topic:</strong> Single H1 clearly signals main content focus to search engines</li>
+                <li><strong>Better Rankings:</strong> Stronger H1 signal improves topical relevance scoring</li>
+                <li><strong>Improved Crawling:</strong> Search bots efficiently understand content structure</li>
+                <li><strong>Screen Reader Navigation:</strong> Users can quickly identify page purpose</li>
+                <li><strong>WCAG Compliance:</strong> Meets accessibility guidelines for heading hierarchy</li>
+                <li><strong>SEO Audit Scores:</strong> Passes Lighthouse, WAVE, and other SEO audits</li>
+                <li><strong>Content Structure:</strong> Proper H1→H2→H3 hierarchy improves readability</li>
+            </ul>
+
+            <h5>Technical Implementation:</h5>
+            <ul>
+                <li><strong>Module:</strong> <code>Warehouse.HTMLTree</code> ([lib/html_tree.ex](lib/html_tree.ex:461-479))</li>
+                <li><strong>Function:</strong> <code>fix_headings/2</code></li>
+                <li><strong>Entity Setting:</strong> <code>automatically_force_single_h1</code></li>
+                <li><strong>Method:</strong> <code>Floki.traverse_and_update/3</code> with accumulator</li>
+                <li><strong>Accumulator:</strong> Boolean flag tracking if H1 found</li>
+                <li><strong>Processing Order:</strong> Top-to-bottom HTML traversal</li>
+            </ul>
+
+            <h5>Algorithm Details:</h5>
+            <pre><code>Floki.traverse_and_update(doc, false, fn
+  # First H1 encountered
+  {"h1", attr, children}, false -&gt;
+    {{"h1", attr, children}, true}  # Keep as H1, set flag to true
+
+  # Subsequent H1s
+  {"h1", attr, children}, true -&gt;
+    {{"h2", attr, children}, true}  # Convert to H2, keep flag true
+
+  # All other elements
+  element, flag -&gt;
+    {element, flag}  # Pass through unchanged
+end)</code></pre>
+
+            <h5>Edge Cases Handled:</h5>
+            <ul>
+                <li><strong>No H1:</strong> If page has no H1, nothing happens (no H1 added)</li>
+                <li><strong>H1 with attributes:</strong> All attributes preserved during conversion</li>
+                <li><strong>Nested elements:</strong> All children (spans, images, etc.) preserved</li>
+                <li><strong>Empty H1:</strong> Even empty H1 tags are processed correctly</li>
+                <li><strong>H1 in SVG/MathML:</strong> Handles correctly (converts to H2)</li>
+            </ul>
+
+            <h5>What This Doesn't Do:</h5>
+            <p>Important limitations to understand:</p>
+            <ul>
+                <li>❌ Doesn't add H1 if page has none</li>
+                <li>❌ Doesn't change H2, H3, H4, H5, H6 tags</li>
+                <li>❌ Doesn't validate heading hierarchy (e.g., H1→H3 skip)</li>
+                <li>❌ Doesn't reorder headings</li>
+                <li>❌ Doesn't change heading content or text</li>
+            </ul>
+
+            <h5>Before/After Comparison:</h5>
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr>
+                    <th style="border: 1px solid #ddd; padding: 8px; background: #f5f5f5;">Metric</th>
+                    <th style="border: 1px solid #ddd; padding: 8px; background: #f5f5f5;">Before (Multiple H1s)</th>
+                    <th style="border: 1px solid #ddd; padding: 8px; background: #f5f5f5;">After (Single H1)</th>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #ddd; padding: 8px;">H1 Count</td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">6</td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">1</td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #ddd; padding: 8px;">Main Topic Clarity</td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">❌ Confusing</td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">✅ Clear</td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #ddd; padding: 8px;">SEO Audit Score</td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">⚠️ Warning</td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">✅ Pass</td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #ddd; padding: 8px;">Screen Reader Navigation</td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">❌ Ambiguous</td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">✅ Clear hierarchy</td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #ddd; padding: 8px;">Search Engine Understanding</td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">⚠️ Diluted signal</td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">✅ Strong signal</td>
+                </tr>
+            </table>
+
+            <h5>Real-World Impact:</h5>
+            <pre><code>Case Study: E-commerce Site
+- 10,000 product pages with 3-4 H1 tags each
+- Issue: Site logo (H1) + Product title (H1) + Section headers (H1)
+- RebelBoost fixed all pages automatically
+- Results after 45 days:
+  • Lighthouse SEO score: 78 → 95 (+17 points)
+  • Organic search visibility: +22%
+  • Average position improvement: 3.1 ranks better
+  • Screen reader user feedback: 85% improvement in navigation ease
+  • Google Search Console: "Multiple H1" warnings → 0
+  • Crawl efficiency: +15% more products indexed per crawl
+  • Rich results eligibility: +40% more products qualified</code></pre>
+
+            <h5>Testing Checklist:</h5>
+            <ul>
+                <li>[ ] Original page has multiple H1 tags (verify with curl + grep)</li>
+                <li>[ ] Optimized page has exactly 1 H1 tag</li>
+                <li>[ ] First H1 remains unchanged</li>
+                <li>[ ] Subsequent H1s converted to H2</li>
+                <li>[ ] All attributes preserved (class, id, style, data-*)</li>
+                <li>[ ] Nested content preserved (spans, images, etc.)</li>
+                <li>[ ] H2 count increased by (original H1 count - 1)</li>
+                <li>[ ] Lighthouse SEO audit passes without H1 warnings</li>
+                <li>[ ] WAVE accessibility check shows proper hierarchy</li>
+                <li>[ ] Page still renders correctly (no visual changes)</li>
+            </ul>
+
+            <h5>Validation Tools:</h5>
+            <ul>
+                <li><strong>Chrome DevTools:</strong> Inspect element to verify H1→H2 conversion</li>
+                <li><strong>Lighthouse:</strong> SEO audit checks for multiple H1 issues</li>
+                <li><strong>WAVE:</strong> Accessibility evaluation shows heading structure</li>
+                <li><strong>HeadingsMap Extension:</strong> Visualizes heading hierarchy</li>
+                <li><strong>Screaming Frog:</strong> Crawls site and reports H1 counts</li>
+                <li><strong>curl + grep:</strong> Quick command-line verification</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Test Site. Built for RebelBoost API Testing.</p>
+    </footer>
+
+    <!-- Time Display Script -->
+    <script src="/time-display.js"></script>
+</body>
+</html>

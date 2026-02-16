@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /
+
+# Disallow all crawlers - this is a test site for RebelBoost API testing only

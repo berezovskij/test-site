@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO Image Optimization - Test Site</title>
+    <meta name="description" content="Learn how to optimize images for search engines and improve visibility in search results">
+    <meta name="keywords" content="SEO, image optimization, search results, max-image-preview">
+    <meta name="author" content="Test Author">
+    <!-- Test case: Large og:image (>=1200px) without robots meta tag -->
+    <!-- This should trigger addition of max-image-preview:large -->
+    <meta property="og:title" content="SEO Image Optimization">
+    <meta property="og:description" content="Learn how to optimize images for search engines">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="http://testsite.test/test-og-image-1200x630.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="article:published_time" content="2025-01-17T09:00:00Z">
+    <meta property="article:author" content="Test Author">
+    <meta property="article:section" content="SEO">
+    <link rel="canonical" href="https://testsite.test/post8.html">
+    <!-- Critical CSS -->
+    <link rel="stylesheet" href="http://testsite.test/critical.css">
+    <!-- Non-critical CSS -->
+    <link rel="stylesheet" href="http://testsite.test/non-critical.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <h1>Test Site</h1>
+            <div class="time-display">
+                <span class="time-label">Current Time:</span>
+                <span id="current-time">--:--:--</span>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/post1.html">Post 1</a></li>
+                <li><a href="/post2.html">Post 2</a></li>
+                <li><a href="/post3.html">Post 3</a></li>
+                <li><a href="/post4.html">Post 4</a></li>
+                <li><a href="/post5.html">Post 5</a></li>
+                <li><a href="/post6.html">Post 6</a></li>
+                <li><a href="/post7.html">Post 7</a></li>
+                <li><a href="/post8.html">Post 8</a></li>
+                <li><a href="/post9.html">Post 9</a></li>
+                <li><a href="/post10.html">Post 10</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <article>
+            <header>
+                <h1>SEO Image Optimization</h1>
+                <div class="article-meta">
+                    <p><strong>Published:</strong> January 17, 2025</p>
+                    <p><strong>Author:</strong> Test Author</p>
+                    <p><strong>Category:</strong> SEO</p>
+                    <p><strong>Reading Time:</strong> 8 minutes</p>
+                    <p><strong>Meta Tag Test:</strong> max-image-preview:large Addition</p>
+                </div>
+            </header>
+
+            <div class="article-content">
+                <p>This page demonstrates the <strong>max-image-preview:large meta tag</strong> optimization. The page has an Open Graph image that is 1200px wide, and NO robots meta tag. RebelBoost should detect this and add the max-image-preview directive.</p>
+
+                <div class="test-section">
+                    <h3>Test Case: Add max-image-preview:large</h3>
+                    <p><strong>Current State:</strong></p>
+                    <ul>
+                        <li>✅ Has <code>og:image</code> meta tag pointing to 1200x630px image</li>
+                        <li>❌ NO <code>&lt;meta name="robots"&gt;</code> tag exists</li>
+                    </ul>
+                    <p><strong>Expected Result:</strong> RebelBoost should add:</p>
+                    <pre><code>&lt;meta name="robots" content="max-image-preview:large"&gt;</code></pre>
+                    <p><strong>Why This Matters:</strong> Enables Google to show large, prominent image previews in search results, increasing click-through rates.</p>
+                </div>
+
+                <h2>What is max-image-preview?</h2>
+                <p>The <code>max-image-preview</code> directive is a robots meta tag that controls the maximum size of image previews Google can show in search results for your page.</p>
+
+                <h3>Possible Values</h3>
+                <ul>
+                    <li><strong>none:</strong> No image preview shown</li>
+                    <li><strong>standard:</strong> Default thumbnail size (limited)</li>
+                    <li><strong>large:</strong> Large, high-quality image preview (recommended)</li>
+                </ul>
+
+                <h3>Why Use max-image-preview:large?</h3>
+                <ul>
+                    <li><strong>Visual Appeal:</strong> Larger images are more eye-catching in search results</li>
+                    <li><strong>Higher CTR:</strong> Pages with large image previews get more clicks</li>
+                    <li><strong>Better Mobile Experience:</strong> Large previews look great on mobile search</li>
+                    <li><strong>Competitive Advantage:</strong> Stand out from competitors with small previews</li>
+                    <li><strong>Featured Snippets:</strong> Increases chances of rich results</li>
+                </ul>
+
+                <h2>Requirements for max-image-preview:large</h2>
+                <p>For Google to show large image previews, you need:</p>
+                <ol>
+                    <li><strong>Large Image:</strong> Image width must be at least 1200px</li>
+                    <li><strong>og:image Tag:</strong> Properly configured Open Graph image meta tag</li>
+                    <li><strong>Robots Directive:</strong> <code>max-image-preview:large</code> in robots meta tag</li>
+                    <li><strong>High Quality:</strong> Clear, relevant, high-resolution image</li>
+                    <li><strong>Fast Loading:</strong> Image should be optimized for web</li>
+                </ol>
+
+                <h2>How RebelBoost Adds max-image-preview</h2>
+                <p>The optimization follows this intelligent process:</p>
+                <ol>
+                    <li><strong>Detect og:image:</strong> Scans for Open Graph image meta tag</li>
+                    <li><strong>Fetch Image:</strong> Downloads the image to check dimensions</li>
+                    <li><strong>Measure Width:</strong> Determines if image is >= 1200px wide</li>
+                    <li><strong>Check Robots Tag:</strong> Looks for existing robots meta tag</li>
+                    <li><strong>Add Directive:</strong>
+                        <ul>
+                            <li>If no robots tag exists → Creates new one with max-image-preview:large</li>
+                            <li>If robots tag exists → Appends max-image-preview:large to content</li>
+                            <li>If already has max-image-preview → Skips (no duplicate)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Skip if Small:</strong> If image < 1200px, doesn't add directive</li>
+                </ol>
+
+                <h2>Image Size Guidelines for Search</h2>
+                <p>Optimal image dimensions for search result previews:</p>
+
+                <h3>Recommended Sizes</h3>
+                <ul>
+                    <li><strong>Minimum:</strong> 1200px wide (required for large previews)</li>
+                    <li><strong>Optimal:</strong> 1200x630px (16:9 ratio)</li>
+                    <li><strong>Maximum:</strong> 1920x1080px (diminishing returns above this)</li>
+                    <li><strong>File Size:</strong> Under 200KB for fast loading</li>
+                </ul>
+
+                <h3>Format Recommendations</h3>
+                <ul>
+                    <li><strong>WebP:</strong> Best compression, modern browsers</li>
+                    <li><strong>JPEG:</strong> Good for photographs, universal support</li>
+                    <li><strong>PNG:</strong> Good for graphics with transparency</li>
+                    <li><strong>Avoid:</strong> GIF (low quality), BMP (large file size)</li>
+                </ul>
+
+                <h2>Impact on Search Results</h2>
+                <p>Studies show that large image previews significantly impact search performance:</p>
+
+                <h3>Click-Through Rate Improvements</h3>
+                <ul>
+                    <li>E-commerce: +35% CTR with large product images</li>
+                    <li>Blog posts: +28% CTR with featured images</li>
+                    <li>News articles: +42% CTR with compelling imagery</li>
+                    <li>Recipe sites: +45% CTR with food photography</li>
+                </ul>
+
+                <h3>Rich Results Eligibility</h3>
+                <p>Large image previews are essential for various rich results:</p>
+                <ul>
+                    <li>Article snippets with prominent images</li>
+                    <li>Product rich results</li>
+                    <li>Recipe cards</li>
+                    <li>Video previews</li>
+                    <li>Event listings</li>
+                </ul>
+
+                <h2>Best Practices for og:image</h2>
+                <h3>1. Image Content Guidelines</h3>
+                <ul>
+                    <li>Show the main subject clearly</li>
+                    <li>Avoid cluttered compositions</li>
+                    <li>Use high contrast for text overlays</li>
+                    <li>Include branding subtly</li>
+                    <li>Match the page content</li>
+                </ul>
+
+                <h3>2. Technical Requirements</h3>
+                <ul>
+                    <li>Use absolute URLs (not relative paths)</li>
+                    <li>Ensure HTTPS protocol</li>
+                    <li>Set proper image dimensions in meta tags</li>
+                    <li>Optimize for fast loading</li>
+                    <li>Use descriptive filenames</li>
+                </ul>
+
+                <h3>3. Complete og:image Implementation</h3>
+                <div class="code-block">
+&lt;meta property="og:image" content="https://example.com/image.jpg"&gt;
+&lt;meta property="og:image:width" content="1200"&gt;
+&lt;meta property="og:image:height" content="630"&gt;
+&lt;meta property="og:image:alt" content="Descriptive alt text"&gt;
+&lt;meta property="og:image:type" content="image/jpeg"&gt;
+                </div>
+
+                <h2>Testing Your Images</h2>
+                <h3>Validation Tools</h3>
+                <ul>
+                    <li><strong>Google Rich Results Test:</strong> Check if Google can parse your images</li>
+                    <li><strong>Facebook Sharing Debugger:</strong> Verify og:image rendering</li>
+                    <li><strong>Twitter Card Validator:</strong> Test Twitter image previews</li>
+                    <li><strong>LinkedIn Post Inspector:</strong> Check LinkedIn image display</li>
+                </ul>
+
+                <h3>Manual Testing</h3>
+                <ol>
+                    <li>Search for your page on Google (after indexing)</li>
+                    <li>Check if large image preview appears</li>
+                    <li>Test on mobile and desktop</li>
+                    <li>Compare with competitors' results</li>
+                    <li>Monitor CTR in Search Console</li>
+                </ol>
+
+                <h2>Common Mistakes to Avoid</h2>
+                <ul>
+                    <li>❌ Using images smaller than 1200px</li>
+                    <li>❌ Forgetting to add max-image-preview directive</li>
+                    <li>❌ Using low-quality or blurry images</li>
+                    <li>❌ Including too much text in images</li>
+                    <li>❌ Using copyrighted images without permission</li>
+                    <li>❌ Slow-loading images that hurt Core Web Vitals</li>
+                    <li>❌ Not updating images when content changes</li>
+                </ul>
+
+                <h2>Conclusion</h2>
+                <p>Adding <code>max-image-preview:large</code> is a simple but powerful SEO optimization. Combined with high-quality images >= 1200px wide, it can significantly boost your click-through rates from search results. RebelBoost automates this process, ensuring all eligible pages get this valuable directive.</p>
+            </div>
+        </article>
+
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Test Site. Built for RebelBoost API Testing.</p>
+    </footer>
+
+    <!-- Time Display Script -->
+    <script src="/time-display.js"></script>
+</body>
+</html>

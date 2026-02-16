@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Structured Data Best Practices - Test Site</title>
+    <meta name="description" content="Learn how to implement structured data for better search engine understanding">
+    <meta name="keywords" content="structured data, schema.org, JSON-LD, rich snippets, SEO">
+    <meta name="author" content="Test Author">
+    <meta property="og:title" content="Structured Data Best Practices">
+    <meta property="og:description" content="Learn how to implement structured data for better SEO">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="http://testsite.test/test-og-image-1200x630.png">
+    <meta property="article:published_time" content="2025-01-18T10:00:00Z">
+    <meta property="article:author" content="Test Author">
+    <meta property="article:section" content="SEO">
+    <link rel="canonical" href="https://testsite.test/post9.html">
+    <!-- Critical CSS -->
+    <link rel="stylesheet" href="http://testsite.test/critical.css">
+    <!-- Non-critical CSS -->
+    <link rel="stylesheet" href="http://testsite.test/non-critical.css">
+    <!-- NO structured data in head - it's in the body below! -->
+</head>
+<body>
+    <!-- Test case: Structured data placed in BODY (should be moved to TOP of head) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Structured Data Best Practices",
+      "author": {
+        "@type": "Person",
+        "name": "Test Author"
+      },
+      "datePublished": "2025-01-18T10:00:00Z",
+      "dateModified": "2025-01-18T10:00:00Z",
+      "image": "http://testsite.test/test-og-image-1200x630.png",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Test Site",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "http://testsite.test/test-og-image-1200x630.png"
+        }
+      },
+      "description": "Learn how to implement structured data for better search engine understanding"
+    }
+    </script>
+
+    <header>
+        <div class="header-top">
+            <h1>Test Site</h1>
+            <div class="time-display">
+                <span class="time-label">Current Time:</span>
+                <span id="current-time">--:--:--</span>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/post1.html">Post 1</a></li>
+                <li><a href="/post2.html">Post 2</a></li>
+                <li><a href="/post3.html">Post 3</a></li>
+                <li><a href="/post4.html">Post 4</a></li>
+                <li><a href="/post5.html">Post 5</a></li>
+                <li><a href="/post6.html">Post 6</a></li>
+                <li><a href="/post7.html">Post 7</a></li>
+                <li><a href="/post8.html">Post 8</a></li>
+                <li><a href="/post9.html">Post 9</a></li>
+                <li><a href="/post10.html">Post 10</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <article>
+            <header>
+                <h1>Structured Data Best Practices</h1>
+                <div class="article-meta">
+                    <p><strong>Published:</strong> January 18, 2025</p>
+                    <p><strong>Author:</strong> Test Author</p>
+                    <p><strong>Category:</strong> SEO</p>
+                    <p><strong>Reading Time:</strong> 10 minutes</p>
+                    <p><strong>Optimization Test:</strong> Move Structured Data to Top of Head</p>
+                </div>
+            </header>
+
+            <div class="article-content">
+                <p>This page demonstrates the <strong>structured data positioning</strong> optimization. The JSON-LD structured data is intentionally placed in the &lt;body&gt; section (at the top, before the header). RebelBoost should detect it and move it to the TOP of &lt;head&gt; for faster parsing by search engines.</p>
+
+                <div class="test-section">
+                    <h3>Test Case: Move Structured Data to Top of Head</h3>
+                    <p><strong>Current Position:</strong> JSON-LD script is in &lt;body&gt; (line ~25, before header)</p>
+                    <p><strong>Expected Result:</strong> RebelBoost should:
+                        <ol>
+                            <li>Detect <code>&lt;script type="application/ld+json"&gt;</code> in body</li>
+                            <li>Remove it from body</li>
+                            <li>Move it to the TOP of &lt;head&gt; (prepend as first child)</li>
+                        </ol>
+                    </p>
+                    <p><strong>Why This Matters:</strong> Search engine crawlers can find and parse structured data immediately, before processing CSS, meta tags, or body content.</p>
+
+                    <h4>Structured Data on This Page:</h4>
+                    <pre><code>{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Structured Data Best Practices",
+  "author": { "@type": "Person", "name": "Test Author" },
+  "datePublished": "2025-01-18T10:00:00Z"
+}</code></pre>
+                </div>
+
+                <h2>What is Structured Data?</h2>
+                <p>Structured data is code (in JSON-LD, Microdata, or RDFa format) that helps search engines understand the content on your pages. It provides explicit clues about the meaning of a page's content.</p>
+
+                <h3>Benefits of Structured Data</h3>
+                <ul>
+                    <li><strong>Rich Results:</strong> Enables rich snippets in search results (star ratings, prices, etc.)</li>
+                    <li><strong>Knowledge Graph:</strong> Can appear in Google's Knowledge Graph</li>
+                    <li><strong>Voice Search:</strong> Helps voice assistants understand and respond to queries</li>
+                    <li><strong>Better Understanding:</strong> Search engines comprehend context better</li>
+                    <li><strong>Click-Through Rate:</strong> Rich results get 15-30% higher CTR</li>
+                </ul>
+
+                <h2>Why Position Matters</h2>
+                <p>Placing structured data at the TOP of the &lt;head&gt; section provides several advantages:</p>
+
+                <h3>1. Faster Discovery</h3>
+                <p>Search engine crawlers parse HTML from top to bottom. When structured data is at the top:</p>
+                <ul>
+                    <li>Crawlers find it immediately</li>
+                    <li>No need to parse through CSS, meta tags, and body content first</li>
+                    <li>Reduces processing time</li>
+                    <li>More efficient crawl budget usage</li>
+                </ul>
+
+                <h3>2. Reduced Timeout Risk</h3>
+                <p>If a crawler times out or stops parsing early:</p>
+                <ul>
+                    <li>Structured data at the top is always captured</li>
+                    <li>Data in the body might be missed</li>
+                    <li>Critical for slow-loading pages</li>
+                </ul>
+
+                <h3>3. Best Practice Compliance</h3>
+                <p>Google recommends placing JSON-LD in the &lt;head&gt;:</p>
+                <ul>
+                    <li>Ensures it's available even if render-blocking resources delay</li>
+                    <li>Doesn't depend on CSS or JS loading</li>
+                    <li>Works even with JavaScript disabled</li>
+                </ul>
+
+                <h2>JSON-LD Format (Recommended)</h2>
+                <p>Google recommends JSON-LD (JavaScript Object Notation for Linked Data) because:</p>
+                <ul>
+                    <li>Easier to implement and maintain</li>
+                    <li>Doesn't require changes to HTML markup</li>
+                    <li>Can be dynamically generated</li>
+                    <li>Less prone to errors</li>
+                    <li>Supports all schema.org types</li>
+                </ul>
+
+                <h2>How RebelBoost Optimizes Placement</h2>
+                <ol>
+                    <li><strong>Scan HTML:</strong> Finds all <code>&lt;script type="application/ld+json"&gt;</code> tags</li>
+                    <li><strong>Extract:</strong> Removes them from current position (head or body)</li>
+                    <li><strong>Move:</strong> Prepends to &lt;head&gt; children (makes them first)</li>
+                    <li><strong>Preserve Order:</strong> Maintains relative order if multiple JSON-LD blocks exist</li>
+                </ol>
+
+                <h2>Common Schema Types</h2>
+                <ul>
+                    <li><strong>Article:</strong> Blog posts, news articles</li>
+                    <li><strong>Product:</strong> E-commerce products</li>
+                    <li><strong>Recipe:</strong> Cooking recipes</li>
+                    <li><strong>Event:</strong> Concerts, webinars, conferences</li>
+                    <li><strong>Organization:</strong> Companies, nonprofits</li>
+                    <li><strong>LocalBusiness:</strong> Restaurants, stores</li>
+                    <li><strong>Person:</strong> Author, celebrity profiles</li>
+                    <li><strong>FAQ:</strong> Frequently asked questions</li>
+                </ul>
+
+                <h2>Testing Structured Data</h2>
+                <h3>Validation Tools</h3>
+                <ul>
+                    <li><strong>Google Rich Results Test:</strong> Tests eligibility for rich results</li>
+                    <li><strong>Schema Markup Validator:</strong> Validates schema.org markup</li>
+                    <li><strong>Google Search Console:</strong> Reports structured data issues</li>
+                </ul>
+
+                <h2>Best Practices</h2>
+                <ul>
+                    <li>✅ Use valid JSON syntax</li>
+                    <li>✅ Include all required properties</li>
+                    <li>✅ Match visible page content</li>
+                    <li>✅ Use absolute URLs for images</li>
+                    <li>✅ Place in &lt;head&gt; section</li>
+                    <li>✅ Test with validation tools</li>
+                </ul>
+
+                <h2>Common Mistakes to Avoid</h2>
+                <ul>
+                    <li>❌ Invalid JSON syntax</li>
+                    <li>❌ Missing required properties</li>
+                    <li>❌ Data doesn't match page content</li>
+                    <li>❌ Placing structured data deep in &lt;body&gt;</li>
+                    <li>❌ Multiple conflicting schema blocks</li>
+                </ul>
+
+                <h2>Conclusion</h2>
+                <p>Structured data is essential for modern SEO. By placing it at the top of the &lt;head&gt; section, you ensure search engines can quickly find and parse it. RebelBoost automates this optimization, moving all JSON-LD blocks to the optimal position.</p>
+            </div>
+        </article>
+
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Test Site. Built for RebelBoost API Testing.</p>
+    </footer>
+
+    <!-- Time Display Script -->
+    <script src="/time-display.js"></script>
+
+    <!-- Test case: Another structured data block at END of body (should also be moved to top of head) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "http://testsite.test/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Structured Data Best Practices"
+        }
+      ]
+    }
+    </script>
+</body>
+</html>

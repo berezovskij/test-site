@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding Web Caching - Test Site</title>
+    <meta name="description" content="Learn about the fundamentals of web caching and how it improves website performance">
+    <meta name="keywords" content="web caching, performance, CDN, cache headers">
+    <meta name="author" content="Test Author">
+    <meta property="og:title" content="Understanding Web Caching">
+    <meta property="og:description" content="Learn about the fundamentals of web caching and how it improves website performance">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="http://testsite.test/images/caching-hero.jpg">
+    <meta property="og:url" content="http://testsite.test/post1.html">
+    <meta property="article:published_time" content="2025-01-15T10:00:00Z">
+    <meta property="article:author" content="Test Author">
+    <meta property="article:section" content="Technology">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="http://external-cdn.example.com/twitter-image.jpg">
+    <link rel="canonical" href="http://testsite.test/post1.html">
+    <!-- Critical CSS - Inlined for immediate rendering -->
+    <style id="critical-css">
+        /* Critical CSS - Above the fold content */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+
+        header {
+            background: #333;
+            color: white;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        .time-display {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .time-label {
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+            opacity: 0.8;
+        }
+
+        #current-time {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav li {
+            display: inline;
+            margin-right: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            border-bottom: 3px solid #333;
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-top: 2rem;
+        }
+
+        .article-content > p:first-of-type {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .article-meta {
+            background: #f5f5f5;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid #333;
+            border-radius: 4px;
+        }
+
+        .article-meta p {
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .article-meta strong {
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 0 15px;
+            }
+
+            header {
+                padding: 0.8rem;
+            }
+
+            .header-top {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            .time-display {
+                padding: 0.3rem 0.8rem;
+            }
+
+            .time-label {
+                font-size: 0.8rem;
+            }
+
+            #current-time {
+                font-size: 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            nav li {
+                display: block;
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+
+    <!-- Preload non-critical CSS -->
+    <link rel="preload" href="http://testsite.test/non-critical.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="http://testsite.test/non-critical.css"></noscript>
+
+    <!-- Async load non-critical CSS with fallback -->
+    <script>
+        function loadCSS(href) {
+            var link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = href;
+            link.onload = function() {
+                document.body.classList.add('non-critical-loaded');
+            };
+            document.head.appendChild(link);
+        }
+
+        // Load non-critical CSS after page load
+        if (window.addEventListener) {
+            window.addEventListener('load', function() {
+                loadCSS('/non-critical.css');
+            });
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <h1>Test Site</h1>
+            <div class="time-display">
+                <span class="time-label">Current Time:</span>
+                <span id="current-time">--:--:--</span>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/post1.html">Post 1</a></li>
+                <li><a href="/post2.html">Post 2</a></li>
+                <li><a href="/post3.html">Post 3</a></li>
+                <li><a href="/post4.html">Post 4</a></li>
+                <li><a href="/post5.html">Post 5</a></li>
+                <li><a href="/post6.html">Post 6</a></li>
+                <li><a href="/post7.html">Post 7</a></li>
+                <li><a href="/post8.html">Post 8</a></li>
+                <li><a href="/post9.html">Post 9</a></li>
+                <li><a href="/post10.html">Post 10</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <article>
+            <header>
+                <h1>Understanding Web Caching</h1>
+                <div class="article-meta">
+                    <p><strong>Published:</strong> January 15, 2025</p>
+                    <p><strong>Author:</strong> Test Author</p>
+                    <p><strong>Category:</strong> Technology</p>
+                    <p><strong>Reading Time:</strong> 5 minutes</p>
+                </div>
+            </header>
+
+            <div class="article-content">
+                <p>Web caching is a fundamental technique used to improve website performance and reduce server load. By storing frequently accessed content closer to users, caching dramatically reduces loading times and enhances user experience.</p>
+
+                <h2>What is Web Caching?</h2>
+                <p>Web caching involves storing copies of web resources (HTML pages, images, CSS files, JavaScript) in various locations between the original server and the end user. When a user requests a cached resource, it can be served from the cache instead of the origin server, resulting in faster response times.</p>
+
+                <h2>Types of Web Caches</h2>
+                <p>There are several types of caches in the web ecosystem:</p>
+                <ul>
+                    <li><strong>Browser Cache:</strong> Stores resources locally on the user's device</li>
+                    <li><strong>CDN Cache:</strong> Distributed network of servers that cache content globally</li>
+                    <li><strong>Reverse Proxy Cache:</strong> Sits between users and origin servers</li>
+                    <li><strong>Application Cache:</strong> Caches data and computed results within applications</li>
+                </ul>
+
+                <h2>Cache Headers and Control</h2>
+                <p>HTTP headers play a crucial role in cache management. Key headers include:</p>
+                <ul>
+                    <li><code>Cache-Control</code>: Defines caching policies and directives</li>
+                    <li><code>ETag</code>: Provides version identifiers for cache validation</li>
+                    <li><code>Last-Modified</code>: Indicates when content was last updated</li>
+                    <li><code>Surrogate-Control</code>: Controls CDN and proxy caching behavior</li>
+                </ul>
+
+                <h2>Best Practices</h2>
+                <p>To implement effective caching strategies:</p>
+                <ol>
+                    <li>Set appropriate cache lifetimes for different content types</li>
+                    <li>Use versioning for static assets to enable long-term caching</li>
+                    <li>Implement proper cache invalidation mechanisms</li>
+                    <li>Monitor cache hit rates and performance metrics</li>
+                    <li>Consider stale-while-revalidate patterns for improved user experience</li>
+                </ol>
+
+                <h2>Conclusion</h2>
+                <p>Understanding web caching is essential for building high-performance web applications. By implementing proper caching strategies, developers can significantly improve site speed, reduce bandwidth usage, and provide better user experiences.</p>
+            </div>
+        </article>
+
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Test Site. Built for RebelBoost API Testing.</p>
+    </footer>
+
+    <!-- Time Display Script -->
+    <script src="/time-display.js"></script>
+</body>
+</html>

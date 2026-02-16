@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>External Critical CSS Test - Test Site</title>
+    <meta name="description" content="Test page with external critical.css link for CSS optimization testing">
+    <meta name="keywords" content="CSS optimization, critical CSS, external stylesheet">
+    <meta name="author" content="Test Author">
+    <meta property="og:title" content="External Critical CSS Test">
+    <meta property="og:description" content="Test page with external critical.css link">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="http://testsite.test/images/test.jpg">
+    <link rel="canonical" href="http://testsite.test/post11.html">
+
+    <!-- External Critical CSS - Should be inlined by RebelBoost -->
+    <link rel="stylesheet" href="http://testsite.test/critical.css">
+
+    <!-- Non-critical CSS -->
+    <link rel="preload" href="http://testsite.test/non-critical.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="http://testsite.test/non-critical.css"></noscript>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <h1>Test Site</h1>
+            <div class="time-display">
+                <span class="time-label">Current Time:</span>
+                <span id="current-time">--:--:--</span>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/post1.html">Post 1</a></li>
+                <li><a href="/post11.html">Post 11</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <article>
+            <header>
+                <h2>External Critical CSS Test</h2>
+                <div class="article-meta">
+                    <p><strong>Published:</strong> January 20, 2025</p>
+                    <p><strong>Author:</strong> Test Author</p>
+                    <p><strong>Test Type:</strong> External Critical CSS → Inline Optimization</p>
+                </div>
+            </header>
+
+            <div class="article-content">
+                <p>This page tests RebelBoost's ability to inline external critical.css files.</p>
+
+                <h2>Test Scenario</h2>
+                <p><strong>Original Page:</strong></p>
+                <ul>
+                    <li>Has <code>&lt;link rel="stylesheet" href="critical.css"&gt;</code></li>
+                    <li>Critical CSS loaded as external file</li>
+                </ul>
+
+                <p><strong>Expected Optimized Page:</strong></p>
+                <ul>
+                    <li>External critical.css link removed</li>
+                    <li>CSS content inlined as <code>&lt;style data-boost-style="1"&gt;</code></li>
+                    <li>Inlined CSS placed at top of <code>&lt;head&gt;</code></li>
+                </ul>
+
+                <h2>Why This Matters</h2>
+                <p>Inlining critical CSS eliminates an extra HTTP request, allowing the browser to render above-the-fold content immediately without waiting for the CSS file to download.</p>
+            </div>
+        </article>
+
+        <a href="/" class="back-link">← Back to Home</a>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Test Site. Built for RebelBoost API Testing.</p>
+    </footer>
+
+    <!-- Time Display Script -->
+    <script src="/time-display.js"></script>
+</body>
+</html>
